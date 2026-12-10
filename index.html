@@ -18,7 +18,7 @@
   </head>
   <body>
     <header class="site-header">
-      <p class="updated"><i></i> <span>Last updated: <span class="long">November</span><span class="short">Nov</span> 2026</span></p>
+      <p class="updated"><i></i> <span>Last updated: <span class="long">December</span><span class="short">Dec</span> 2026</span></p>
       <div>
         <h1>Daniel<span class="surname"> Kweon</span>’s notebook</h1>
         <p>
@@ -151,26 +151,28 @@
               </div>
               <ul class="job-points">
                 <li>
-                  Built a Windows device agent for AI governance, enabling AI
-                  application detection and app usage visibility; scaled deployment
-                  from 0&nbsp;→&nbsp;20 customers across 1,500+ endpoints using
+                  Built a Windows device agent in Rust for AI governance, enabling
+                  AI app detection and usage visibility; scaled deployment
+                  from 0&nbsp;→&nbsp;20 enterprise customers across 1,500+ endpoints using
                   fleet health monitoring, staged rollouts, and rollback controls.
                 </li>
                 <li>
-                  Developed a Kafka pipeline processing 500K+ device and agentic
+                  Developed device-agent enforcement and admin controls for AI usage
+                  policies using deterministic evaluation and an Amazon
+                  Bedrock-hosted LLM classifier, with a 500&nbsp;ms end-to-end
+                  fail-open timeout.
+                </li>
+                <li>
+                  Implemented a Kafka pipeline processing 500K+ device and agentic
                   events per day to detect policy violations, sensitive data, and
                   malicious content, using RDS for operational workloads and
                   ClickHouse for analytics.
                 </li>
                 <li>
-                  Led design of a unified model for device, browser, and API
-                  activity, powering a governance feed for user and agentic actions.
-                </li>
-                <li>
-                  Developed device-agent enforcement and admin controls for AI usage
-                  policies, combining deterministic evaluation with an Amazon
-                  Bedrock-hosted LLM classifier configured with a 500&nbsp;ms
-                  fail-open threshold.
+                  Led design of a unified activity model powering a governance feed
+                  for user and agentic actions; correlated prompts, tool calls,
+                  skills, and file activity captured through Codex, Claude Code,
+                  and Copilot hooks and OpenTelemetry.
                 </li>
               </ul>
               <dl class="job-tech">
@@ -205,8 +207,15 @@
               </div>
               <ul class="job-points">
                 <li>
-                  Owned the metadata &amp; properties platform across all workspace
-                  entity types, enabling extensibility and unified querying.
+                  Led development and company-wide adoption of an in-product task
+                  management system, replacing Linear and serving
+                  3 external customers; users created 1K+ tasks in the first month.
+                </li>
+                <li>
+                  Owned the Markdown editor accounting for 50%+ of in-product
+                  activity; delivered real-time collaboration and AI writing
+                  workflows and improved reliability through telemetry and
+                  performance tuning.
                 </li>
                 <li>
                   Led the design and implementation of a permissions-aware
@@ -215,15 +224,8 @@
                   teams on shared property semantics.
                 </li>
                 <li>
-                  Launched an in-product task management system on the properties
-                  platform; replaced Linear company-wide, served 3 external
-                  customers, and scaled to 10K+ tasks in the first month.
-                </li>
-                <li>
-                  Owned the Markdown editor accounting for 50%+ of in-product
-                  activity; delivered real-time collaboration and AI writing
-                  workflows and improved reliability through telemetry and
-                  performance tuning.
+                  Owned the metadata &amp; properties platform across all workspace
+                  entity types, enabling extensibility and unified querying.
                 </li>
                 <li>
                   Integrated LibreOfficeKit (C++/WebAssembly) for in-browser DOCX

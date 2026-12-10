@@ -152,19 +152,19 @@
 	\resumeEntryListStart
 	\resumeEntry{Adaptive Security}{05/2026 -- 10/2026}{Software Engineer}{New York City, NY}{AI Security \& Governance Startup (Series B)}
 	\resumeItemListStart
-	\resumeItem{Built a Windows device agent for AI governance, enabling AI application detection and app usage visibility; scaled deployment from \textbf{0\growthArrow20} customers across \textbf{1,500+} endpoints using fleet health monitoring, staged rollouts, and rollback controls}
-	\resumeItem{Developed a Kafka pipeline processing \textbf{500K+} device and agentic events per day to detect policy violations, sensitive data, and malicious content, using RDS for operational workloads and ClickHouse for analytics}
-	\resumeItem{Led design of a unified model for device, browser, and API activity, powering a governance feed for user and agentic actions}
-	\resumeItem{Developed device-agent enforcement and admin controls for AI usage policies, combining deterministic evaluation with an Amazon Bedrock-hosted LLM classifier configured with a \textbf{500 ms fail-open threshold}}
+	\resumeItem{Built a Windows device agent in Rust for AI governance, enabling AI app detection and usage visibility; scaled deployment from \textbf{0\growthArrow20 enterprise customers} across \textbf{1,500+ endpoints} using fleet health monitoring, staged rollouts, and rollback controls}
+	\resumeItem{Developed device-agent enforcement and admin controls for AI usage policies using deterministic evaluation and an Amazon Bedrock-hosted LLM classifier, with a 500 ms end-to-end fail-open timeout}
+	\resumeItem{Implemented a Kafka pipeline processing 500K+ device and agentic events per day to detect policy violations, sensitive data, and malicious content, using RDS for operational workloads and ClickHouse for analytics}
+	\resumeItem{Led design of a unified activity model powering a governance feed for user and agentic actions; correlated prompts, tool calls, skills, and file activity captured through Codex, Claude Code, and Copilot hooks and OpenTelemetry}
 	\resumeItemListEnd
 
 	\resumeEntry{Macro}{07/2024 -- 01/2026}{Software Engineer}{New York City, NY}{AI Productivity Suite Startup (Series A)}
 	\resumeItemListStart
-	\resumeItem{Owned the metadata \& properties platform across all workspace entity types, enabling extensibility and unified querying}
-	\resumeItem{Led the design and implementation of a permissions-aware properties service supporting user and system properties, automated tagging, and relationship inference; aligned \textbf{3 product teams} on shared property semantics}
-	\resumeItem{Launched an in-product task management system on the properties platform; replaced Linear company-wide, served 3 external customers, and scaled to \textbf{10K+ tasks} in the first month}
+	\resumeItem{Led development and company-wide adoption of an in-product task management system, \textbf{replacing Linear} and serving 3 external customers; users created 1K+ tasks in the first month}
 	\resumeItem{Owned the Markdown editor accounting for \textbf{50\%+ of in-product activity}; delivered real-time collaboration and AI writing workflows and improved reliability through telemetry and performance tuning}
-	\resumeItem{Integrated LibreOfficeKit (C++/WebAssembly) for in-browser DOCX rendering and editing, reducing load times by \textbf{40\%+}}
+	\resumeItem{Led the design and implementation of a permissions-aware properties service supporting user and system properties, automated tagging, and relationship inference; aligned 3 product teams on shared property semantics}
+	\resumeItem{Owned the metadata \& properties platform across all workspace entity types, enabling extensibility and unified querying}
+	\resumeItem{Integrated LibreOfficeKit (C++/WebAssembly) for in-browser DOCX rendering and editing, \textbf{reducing load times by 40\%+}}
 	\resumeItemListEnd
 
 	\resumeEntry{Amazon}{10/2022 -- 10/2023}{Software Engineer II}{New York City, NY}{Amazon Business Inventory Replenishment Services}
@@ -183,7 +183,7 @@
 	%---------- EDUCATION ----------
 	\resumeSection[6pt]{Education}
 	\resumeEntryListStart
-	\resumeEducationEntry{Virginia Tech}{12/2020}{Bachelor of Science in Computer Science}{Bachelor of Science in Mathematics}{Blacksburg, VA}
+	\resumeEducationEntry{Virginia Tech}{Graduated 12/2020}{Bachelor of Science in Computer Science}{Bachelor of Science in Mathematics}{Blacksburg, VA}
 	\resumeEntryListEnd
 
 	%---------- SKILLS ----------
@@ -193,30 +193,24 @@
 		Rust \skillSep%
 		TypeScript \skillSep%
 		Python \skillSep%
-		Java \skillSep%
 		C++ \skillSep%
 		SQL
-	\item \textbf{Cloud \& Data:}\hspace{0.5em}%
+	\item \textbf{Cloud:}\hspace{0.5em}%
 		AWS \skillSep%
-		S3 \skillSep%
 		SQS \skillSep%
 		Lambda \skillSep%
 		ECS/Fargate \skillSep%
 		DynamoDB \skillSep%
-		Kafka \skillSep%
-		PostgreSQL \skillSep%
-		ClickHouse
-	\item \textbf{Infrastructure \& Tooling:}\hspace{0.5em}%
+		PostgreSQL
+	\item \textbf{Tools:}\hspace{0.5em}%
+		React \skillSep%
+		SolidJS \skillSep%
+		GraphQL \skillSep%
+		WebSockets \skillSep%
 		Docker \skillSep%
 		\atsWord{Terraform} \skillSep%
 		GitHub Actions \skillSep%
 		Datadog
-	\item \textbf{Web \& APIs:}\hspace{0.5em}%
-		REST APIs \skillSep%
-		GraphQL \skillSep%
-		WebSockets \skillSep%
-		React \skillSep%
-		SolidJS
 	\resumeSkillsListEnd
 \end{document}
 
