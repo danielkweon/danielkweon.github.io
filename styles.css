@@ -253,22 +253,45 @@ a { color: inherit; }
   pointer-events: none;
 }
 
+.outline-art rect {
+  fill: none;
+  stroke: #302c24;
+  vector-effect: non-scaling-stroke;
+}
+
+.outline-art rect:first-child { stroke-opacity: .6; stroke-width: .85; }
+.outline-art rect:last-child { stroke-opacity: .23; stroke-width: .7; }
+
+/* Leave real grid behind the labels. The gap fits the longest title and grows with text. */
+.board .outline-art {
+  clip-path: polygon(
+    -2px -2px, calc(50% - 4.25em) -2px, calc(50% - 4.25em) max(3px, 1%),
+    calc(50% + 4.25em) max(3px, 1%), calc(50% + 4.25em) -2px,
+    calc(100% + 2px) -2px, calc(100% + 2px) calc(100% + 2px), -2px calc(100% + 2px)
+  );
+}
+
+/* Pixel insets keep the two strokes close even on a long article. */
+.outline-art rect { width: calc(100% - 2px); height: calc(100% - 2px); }
+.outline-art rect:last-child { width: calc(100% - 6px); height: calc(100% - 6px); }
+
 /* Boxless labels interrupt the outline, like the selected double-pen study. */
 .section-label {
   position: absolute;
   top: -9px;
-  left: var(--cell);
+  left: 50%;
+  transform: translateX(-50%);
   z-index: 1;
   padding: 3px 0 2px;
   min-height: 22px;
-  font: 700 12px/18px var(--mono);
+  font: 700 12px/18px var(--sans);
   letter-spacing: .035em;
   text-transform: uppercase;
   white-space: nowrap;
 }
 
-.section-label > span { padding: 2px 9px; background: var(--grid-bg); }
-.photos > .section-label > span { padding-inline: 0; background: transparent; }
+.section-label > span { padding: 2px 9px; }
+.photos > .section-label > span { padding-inline: 0; }
 
 /* A stack of blocks that share one place on the board, one under another, so a block can
    sit right below the one above it whatever the rows beside them do. The stack takes its
