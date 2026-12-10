@@ -8,29 +8,6 @@ document.querySelector(".footer-top")?.addEventListener("click", (event) => {
   window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
 });
 
-// Work and chat: on desktop the chat card reaches into /work's last column, so when /work
-// grows past the card's top (a job opens), push the card down to clear it by the gap
-// between cards plus the card's own drop, the same space it keeps below /projects; the
-// stylesheet adds --clear to the card's drop. On phones the cards don't sit side by
-// side, so nothing moves.
-const workCard = document.querySelector(".paper.work");
-const chatCard = document.querySelector(".paper.chat");
-const clearChat = () => {
-  if (!workCard || !chatCard) return;
-  chatCard.style.removeProperty("--clear");
-  const work = workCard.getBoundingClientRect();
-  const card = chatCard.getBoundingClientRect();
-  const gap = parseFloat(getComputedStyle(chatCard.parentElement).rowGap) || 0;
-  const drop = parseFloat(getComputedStyle(chatCard).marginTop) || 0;
-  const overlap = work.bottom + gap + drop - card.top;
-  if (card.left < work.right && overlap > 0) chatCard.style.setProperty("--clear", `${overlap}px`);
-};
-// Toggling a job calls clearChat right away (below), so the card moves in the same frame
-// as /work. This resize observer catches every other change in /work's size (fonts
-// loading, the window narrowing); it pushes on the next frame because a resize made
-// inside a resize callback makes the browser report a loop.
-if (workCard && chatCard) new ResizeObserver(() => requestAnimationFrame(clearChat)).observe(workCard);
-
 // Work: start each job collapsed and show its toggle. Collapsed jobs show their first
 // two points (one on phones); the stylesheet sets this. The toggle reads "+ more", then
 // "− less" once open. Clicking anywhere on a job toggles it too, except while selecting
@@ -38,14 +15,15 @@ if (workCard && chatCard) new ResizeObserver(() => requestAnimationFrame(clearCh
 document.querySelectorAll(".job").forEach((job) => {
   const toggle = job.querySelector(".more-toggle");
   job.classList.add("is-collapsed", "is-clickable");
+  toggle.setAttribute("aria-expanded", "false");
   toggle.hidden = false;
   toggle.textContent = "+ more";
   toggle.addEventListener("click", (event) => {
     // Don't let the job's own click handler toggle it straight back.
     event.stopPropagation();
     const open = !job.classList.toggle("is-collapsed");
+    toggle.setAttribute("aria-expanded", String(open));
     toggle.textContent = open ? "− less" : "+ more";
-    clearChat();
   });
   job.addEventListener("click", () => {
     const selection = getSelection();
@@ -108,8 +86,8 @@ if (terminal) {
 
 // Doodles: with a mouse, dragging on the blank grid paper draws in ink, under the cards,
 // like writing on the desk around them. Strokes are saved in the visitor's own browser,
-// so they're still there next time, and a small "Erase doodles" just under the header,
-// on the right, clears them.
+// so they're still there next time. "Erase doodles", above the header's divider on the
+// right, clears them.
 // Strokes are stored relative to the board's top-left corner, so they stay put when the
 // page scrolls or the board is centred differently.
 const desk = document.querySelector(".board");

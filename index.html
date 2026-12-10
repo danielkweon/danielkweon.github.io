@@ -9,7 +9,7 @@
     />
     <title>Daniel Kweon | Software Engineer</title>
     <meta property="og:title" content="Daniel Kweon | Software Engineer" />
-    <meta property="og:image" content="https://daniel.kweon.dev/content/share.png" />
+    <meta property="og:image" content="https://daniel.kweon.dev/assets/icons/share.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -17,6 +17,14 @@
     <script src="scripts.js" defer></script>
   </head>
   <body>
+    <svg class="outline-defs" width="0" height="0" aria-hidden="true">
+      <defs>
+        <g id="notebook-outline" fill="none" stroke="#302c24">
+          <path d="M.2 .2Q40 -.05 99.8 .25Q100.05 51 99.8 99.8Q54 100.05 .2 99.75Q-.05 48 .2 .2Z" vector-effect="non-scaling-stroke" stroke-opacity=".6" stroke-width=".85" />
+          <path d="M.65 .7Q46 .35 99.3 .65Q99.65 60 99.3 99.35Q48 99.6 .65 99.3Q.4 40 .65 .7Z" vector-effect="non-scaling-stroke" stroke-opacity=".23" stroke-width=".7" />
+        </g>
+      </defs>
+    </svg>
     <header class="site-header">
       <p class="updated"><i></i> <span>Last updated: <span class="long">December</span><span class="short">Dec</span> 2026</span></p>
       <div>
@@ -27,7 +35,7 @@
         </p>
       </div>
       <nav class="contact">
-        <a href="content/Daniel_Kweon_Resume_2026.pdf">
+        <a href="assets/Daniel_Kweon_Resume_2026.pdf">
           <svg viewBox="0 0 24 24">
             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
             <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" />
@@ -59,10 +67,11 @@
 
     <main class="board">
       <section
-        class="paper"
+        class="paper about"
         style="--col: 1 / 5; --drop: var(--cell); --r: -1.2deg"
       >
-        <span class="tape">/ about</span>
+        <svg class="outline-art" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><use href="#notebook-outline" /></svg>
+        <span class="section-label"><span>/ about</span></span>
         <h2>Hi, I’m Daniel.</h2>
         <p>
           I’ve always loved puzzles, and coding is a lot like one: a clear goal,
@@ -79,24 +88,22 @@
         class="paper profile"
         style="--col: 5 / 9; --drop: var(--cell); --r: 0.9deg"
       >
-        <span class="tape">/ profile</span>
+        <svg class="outline-art" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><use href="#notebook-outline" /></svg>
+        <span class="section-label"><span>/ profile</span></span>
         <figure
           class="print profile-photo"
           style="--crop-zoom: 200%; --crop-x: -45%; --crop-y: -116%"
         >
           <span class="print-crop">
             <img
-              src="content/profile.jpg"
+              src="assets/icons/profile.jpg"
               alt="Daniel Kweon sitting on a boulder in the woods"
               width="640"
               height="853"
             />
           </span>
           <figcaption class="profile-caption">
-            Software engineer in the wild&nbsp;🍃
-            <svg viewBox="0 0 30 24">
-              <path d="M22 2C24 13 16 20 4 19M9 14l-5 5 6 4" />
-            </svg>
+            <span class="caption-line">Software engineer</span> <span class="caption-line">in the wild 🍃</span>
           </figcaption>
         </figure>
         <dl class="profile-facts">
@@ -112,10 +119,11 @@
       </section>
 
       <section
-        class="paper"
-        style="--col: 9 / 13; --drop: calc(var(--cell) * 4.5); --r: -0.7deg"
+        class="paper now-note"
+        style="--col: 9 / 13; --drop: calc(var(--cell) * 2); --r: -0.7deg"
       >
-        <span class="tape">/ now</span>
+        <svg class="outline-art" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><use href="#notebook-outline" /></svg>
+        <span class="section-label"><span>/ now</span></span>
         <p>
           I’m making puzzle games.&nbsp;🧩 Making a puzzle is different from
           solving one: you’re building the moment where it clicks for someone
@@ -127,8 +135,9 @@
         class="paper work"
         style="--col: 1 / 8; --row: span 2; --drop: var(--cell); --r: 0.4deg"
       >
-        <span class="tape">/ work</span>
-        <a class="work-resume" href="content/Daniel_Kweon_Resume_2026.pdf">
+        <svg class="outline-art" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><use href="#notebook-outline" /></svg>
+        <span class="section-label"><span>/ work</span></span>
+        <a class="work-resume" href="assets/Daniel_Kweon_Resume_2026.pdf">
           <svg viewBox="0 0 24 24">
             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
             <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" />
@@ -137,11 +146,7 @@
         </a>
         <ol class="work-list">
           <li class="job">
-            <figure class="print job-logo" style="--print-r: -1deg">
-              <span class="print-crop">
-                <img src="content/work/adaptive-security.png" alt="" width="180" height="180" loading="lazy" />
-              </span>
-            </figure>
+            <img class="job-logo" style="--logo-r: -1.5deg" src="assets/work/adaptive-security.png" alt="" loading="lazy" />
             <div class="job-body">
               <div class="job-head">
                 <h2 class="job-company">Adaptive Security</h2>
@@ -193,11 +198,7 @@
             </div>
           </li>
           <li class="job">
-            <figure class="print job-logo" style="--print-r: 1deg">
-              <span class="print-crop">
-                <img src="content/work/macro.png" alt="" width="240" height="240" loading="lazy" />
-              </span>
-            </figure>
+            <img class="job-logo" style="--logo-r: 1deg" src="assets/work/macro.png" alt="" loading="lazy" />
             <div class="job-body">
               <div class="job-head">
                 <h2 class="job-company">Macro</h2>
@@ -254,11 +255,7 @@
             </div>
           </li>
           <li class="job">
-            <figure class="print job-logo" style="--print-r: -1.5deg">
-              <span class="print-crop">
-                <img src="content/work/amazon.png" alt="" width="240" height="240" loading="lazy" />
-              </span>
-            </figure>
+            <img class="job-logo" style="--logo-r: -1deg" src="assets/work/amazon.png" alt="" loading="lazy" />
             <div class="job-body">
               <div class="job-head">
                 <h2 class="job-company">Amazon</h2>
@@ -300,11 +297,7 @@
             </div>
           </li>
           <li class="job">
-            <figure class="print job-logo" style="--print-r: 1.5deg">
-              <span class="print-crop">
-                <img src="content/work/bloomberg.png" alt="" width="240" height="240" loading="lazy" />
-              </span>
-            </figure>
+            <img class="job-logo" style="--logo-r: 1.5deg" src="assets/work/bloomberg.png" alt="" loading="lazy" />
             <div class="job-body">
               <div class="job-head">
                 <h2 class="job-company">Bloomberg L.P.</h2>
@@ -346,9 +339,10 @@
 
       <section
         class="paper blog"
-        style="--col: 8 / 13; --drop: calc(var(--cell) * 3); --r: -0.6deg"
+        style="--col: 8 / 13; --drop: var(--cell); --r: -0.6deg"
       >
-        <span class="tape">/ blog</span>
+        <svg class="outline-art" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><use href="#notebook-outline" /></svg>
+        <span class="section-label"><span>/ blog</span></span>
         <ol class="blog-list">
           <li class="post">
             <div class="post-head">
@@ -384,12 +378,13 @@
           class="paper projects"
           style="--drop: var(--cell); --r: 0.5deg"
         >
-          <span class="tape">/ projects</span>
+          <svg class="outline-art" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><use href="#notebook-outline" /></svg>
+          <span class="section-label"><span>/ projects</span></span>
           <ol class="project-list">
             <li class="project">
               <figure class="print project-print" style="--print-r: -1.5deg">
                 <span class="print-crop">
-                  <img src="content/projects/number-hunt.jpg" alt="Number Hunt app icon: a magnifying glass over the number 2" width="600" height="600" loading="lazy" />
+                  <img src="assets/projects/number-hunt.jpg" alt="Number Hunt app icon: a magnifying glass over the number 2" width="600" height="600" loading="lazy" />
                 </span>
               </figure>
               <div class="project-body">
@@ -408,7 +403,7 @@
             <li class="project">
               <figure class="print project-print" style="--print-r: 1deg">
                 <span class="print-crop">
-                  <img src="content/projects/tumble.gif" alt="Tumble gameplay: numbered tiles sliding and merging on a grid" width="300" height="300" loading="lazy" />
+                  <img src="assets/projects/tumble.gif" alt="Tumble gameplay: numbered tiles sliding and merging on a grid" width="300" height="300" loading="lazy" />
                 </span>
               </figure>
               <div class="project-body">
@@ -426,7 +421,7 @@
             <li class="project">
               <figure class="print project-print" style="--print-r: -1deg">
                 <span class="print-crop">
-                  <img src="content/projects/noise-suppression-rnn.png" alt="Figure 3 from the capstone paper: a diagram of the recurrent neural network, its GRU and dense layers connected by arrows" width="720" height="720" loading="lazy" />
+                  <img src="assets/projects/noise-suppression-rnn.png" alt="Figure 3 from the capstone paper: a diagram of the recurrent neural network, its GRU and dense layers connected by arrows" width="720" height="720" loading="lazy" />
                 </span>
               </figure>
               <div class="project-body">
@@ -445,7 +440,7 @@
             <li class="project">
               <figure class="print project-print" style="--print-r: 1.5deg">
                 <span class="print-crop">
-                  <img src="content/projects/puzzled.jpg" alt="The PuzzLED board: a wooden box of lit triangular panels with a red tangram shape on top" width="584" height="600" loading="lazy" />
+                  <img src="assets/projects/puzzled.jpg" alt="The PuzzLED board: a wooden box of lit triangular panels with a red tangram shape on top" width="584" height="600" loading="lazy" />
                 </span>
               </figure>
               <div class="project-body">
@@ -465,9 +460,10 @@
         </section>
         <section
           class="paper chat"
-          style="--drop: calc(var(--cell) * 5); --r: 0.6deg"
+          style="--drop: var(--cell); --r: 0.6deg"
         >
-          <span class="tape">/ chat</span>
+          <svg class="outline-art" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><use href="#notebook-outline" /></svg>
+          <span class="section-label"><span>/ chat</span></span>
           <div class="chat-screen">
             <p class="chat-login">Last login: <time datetime="2026-11-21T09:41:07">Sat Nov 21 09:41:07</time></p>
             <div class="chat-log"></div>
@@ -486,68 +482,68 @@
         class="paper photos"
         style="--col: 1 / 7; --drop: var(--cell); --r: -0.4deg"
       >
-        <span class="tape">/ photos</span>
+        <span class="section-label"><span>/ photos</span></span>
         <div class="photo-grid">
           <figure class="print" style="--print-r: -2deg; --crop-pos: 50% 90%">
             <span class="tape photo-tape"></span>
             <span class="print-crop">
-              <img src="content/personal/personal-dog.jpeg" alt="Daniel with a German Shepherd at a dog park" loading="lazy" />
+              <img src="assets/personal/personal-dog.jpeg" alt="Daniel with a German Shepherd at a dog park" loading="lazy" />
             </span>
             <figcaption class="print-date"><time datetime="2023-12">Dec 2023</time></figcaption>
           </figure>
           <figure class="print" style="--print-r: 1.5deg; --crop-pos: 50% 45%">
             <span class="tape photo-tape"></span>
             <span class="print-crop">
-              <img src="content/personal/personal-kitchen.jpeg" alt="Daniel plating desserts in a kitchen" loading="lazy" />
+              <img src="assets/personal/personal-kitchen.jpeg" alt="Daniel plating desserts in a kitchen" loading="lazy" />
             </span>
             <figcaption class="print-date"><time datetime="2025-09">Sep 2025</time></figcaption>
           </figure>
           <figure class="print" style="--print-r: -1deg; --crop-pos: 50% 60%">
             <span class="tape photo-tape"></span>
             <span class="print-crop">
-              <img src="content/personal/personal-beach.jpg" alt="Friends playing volleyball on a beach at sunset" loading="lazy" />
+              <img src="assets/personal/personal-beach.jpg" alt="Friends playing volleyball on a beach at sunset" loading="lazy" />
             </span>
             <figcaption class="print-date"><time datetime="2025-08">Aug 2025</time></figcaption>
           </figure>
           <figure class="print" style="--print-r: 1deg; --crop-pos: 85% 50%">
             <span class="tape photo-tape"></span>
             <span class="print-crop">
-              <img src="content/personal/personal-bar.png" alt="Daniel with friends at a bar" loading="lazy" />
+              <img src="assets/personal/personal-bar.png" alt="Daniel with friends at a bar" loading="lazy" />
             </span>
             <figcaption class="print-date"><time datetime="2025-10">Oct 2025</time></figcaption>
           </figure>
           <figure class="print" style="--print-r: -1.5deg; --crop-pos: 50% 80%">
             <span class="tape photo-tape"></span>
             <span class="print-crop">
-              <img src="content/personal/personal-bouldering.png" alt="Daniel bouldering on a rock outcrop" loading="lazy" />
+              <img src="assets/personal/personal-bouldering.png" alt="Daniel bouldering on a rock outcrop" loading="lazy" />
             </span>
             <figcaption class="print-date"><time datetime="2024-08">Aug 2024</time></figcaption>
           </figure>
           <figure class="print" style="--print-r: 2deg; --crop-pos: 55% 50%">
             <span class="tape photo-tape"></span>
             <span class="print-crop">
-              <img src="content/personal/personal-snowboard.png" alt="Daniel carrying a snowboard through a ski village" loading="lazy" />
+              <img src="assets/personal/personal-snowboard.png" alt="Daniel carrying a snowboard through a ski village" loading="lazy" />
             </span>
             <figcaption class="print-date"><time datetime="2026-01">Jan 2026</time></figcaption>
           </figure>
           <figure class="print" style="--print-r: -0.5deg; --crop-pos: 50% 48%">
             <span class="tape photo-tape"></span>
             <span class="print-crop">
-              <img src="content/personal/personal-woods.jpg" alt="Daniel sitting on a boulder in the woods with a dog" loading="lazy" />
+              <img src="assets/personal/personal-woods.jpg" alt="Daniel sitting on a boulder in the woods with a dog" loading="lazy" />
             </span>
             <figcaption class="print-date"><time datetime="2025-11">Nov 2025</time></figcaption>
           </figure>
           <figure class="print" style="--print-r: 1.5deg; --crop-pos: 50% 56%">
             <span class="tape photo-tape"></span>
             <span class="print-crop">
-              <img src="content/personal/personal-snowman.jpeg" alt="Daniel standing in front of a giant snowman" loading="lazy" />
+              <img src="assets/personal/personal-snowman.jpeg" alt="Daniel standing in front of a giant snowman" loading="lazy" />
             </span>
             <figcaption class="print-date"><time datetime="2024-01">Jan 2024</time></figcaption>
           </figure>
           <figure class="print" style="--print-r: -2deg; --crop-pos: 50% 80%">
             <span class="tape photo-tape"></span>
             <span class="print-crop">
-              <img src="content/personal/personal-seoul.jpg" alt="Daniel on a street of traditional houses in Seoul" loading="lazy" />
+              <img src="assets/personal/personal-seoul.jpg" alt="Daniel on a street of traditional houses in Seoul" loading="lazy" />
             </span>
             <figcaption class="print-date"><time datetime="2025-03">Mar 2025</time></figcaption>
           </figure>
