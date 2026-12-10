@@ -43,7 +43,7 @@ body {
    below). */
 @media (hover: hover) and (pointer: fine) {
   /* Only pages with the board (the homepage) can be drawn on, so only they get the pen. */
-  body:has(.board) { cursor: url("content/pen.svg") 1 22, auto; }
+  body:has(.board) { cursor: url("assets/icons/pen.svg") 1 22, auto; }
 
   .site-header,
   .site-footer,
