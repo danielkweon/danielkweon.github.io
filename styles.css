@@ -232,6 +232,44 @@ a { color: inherit; }
   transform: rotate(calc(var(--r, 0deg) * var(--tilt, 1)));
 }
 
+/* Homepage sections keep the card's measurements, with two pen strokes instead of paper.
+   Article pages retain their filled cards. Photos keep only their individual prints. */
+.board .paper {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  isolation: isolate;
+}
+
+.outline-defs { position: absolute; }
+
+.outline-art {
+  position: absolute;
+  inset: -1px;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+  z-index: -1;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Boxless labels interrupt the outline, like the selected double-pen study. */
+.section-label {
+  position: absolute;
+  top: -9px;
+  left: var(--cell);
+  z-index: 1;
+  padding: 3px 0 2px;
+  min-height: 22px;
+  font: 700 12px/18px var(--mono);
+  letter-spacing: .035em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.section-label > span { padding: 2px 9px; background: var(--grid-bg); }
+.photos > .section-label > span { padding-inline: 0; background: transparent; }
+
 /* A stack of blocks that share one place on the board, one under another, so a block can
    sit right below the one above it whatever the rows beside them do. The stack takes its
    place from the HTML like a block does, plus --span, the number of columns it covers, for
@@ -444,7 +482,7 @@ a { color: inherit; }
   column-gap: 14px;
   align-items: start;
   padding: 12px 0;
-  border-top: 1px solid rgb(0 0 0 / 0.12);
+  border-top: 1px solid transparent;
 }
 
 .job:last-child { padding-bottom: 0; }
@@ -550,7 +588,7 @@ a { color: inherit; }
   .is-clickable:hover .more-toggle { color: var(--ink); }
 }
 
-/* Blog and projects cards: one entry per row, divided like the work card's jobs. A blog
+/* Blog and projects cards: one entry per row, spaced like the work card's jobs. A blog
    post has its title with the date pushed right and its opening sentences underneath; a
    project has its image on the left and, beside it, its title with its year pushed right,
    what it is, and what it's built with. A project with a link has ↗ after its title. */
@@ -565,7 +603,7 @@ a { color: inherit; }
 .project {
   position: relative;
   padding: 12px 0;
-  border-top: 1px solid rgb(0 0 0 / 0.12);
+  border-top: 1px solid transparent;
 }
 
 .post:last-child,
@@ -754,8 +792,8 @@ a { color: inherit; }
   scrollbar-width: thin;
   margin-top: 12px;
   padding: 10px 12px;
-  border: 1px solid rgb(0 0 0 / 0.12);
-  background: rgb(0 0 0 / 0.03);
+  border: 1px solid transparent;
+  background: transparent;
   font: calc(var(--chat-size) * 1px) / 1.5 var(--mono);
   overflow-wrap: anywhere;
   cursor: text;

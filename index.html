@@ -17,6 +17,14 @@
     <script src="scripts.js" defer></script>
   </head>
   <body>
+    <svg class="outline-defs" width="0" height="0" aria-hidden="true">
+      <defs>
+        <g id="notebook-outline" fill="none" stroke="#302c24">
+          <path d="M.2 .2Q40 -.05 99.8 .25Q100.05 51 99.8 99.8Q54 100.05 .2 99.75Q-.05 48 .2 .2Z" vector-effect="non-scaling-stroke" stroke-opacity=".6" stroke-width=".85" />
+          <path d="M.65 .7Q46 .35 99.3 .65Q99.65 60 99.3 99.35Q48 99.6 .65 99.3Q.4 40 .65 .7Z" vector-effect="non-scaling-stroke" stroke-opacity=".23" stroke-width=".7" />
+        </g>
+      </defs>
+    </svg>
     <header class="site-header">
       <p class="updated"><i></i> <span>Last updated: <span class="long">December</span><span class="short">Dec</span> 2026</span></p>
       <div>
@@ -62,7 +70,8 @@
         class="paper"
         style="--col: 1 / 5; --drop: var(--cell); --r: -1.2deg"
       >
-        <span class="tape">/ about</span>
+        <svg class="outline-art" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><use href="#notebook-outline" /></svg>
+        <span class="section-label"><span>/ about</span></span>
         <h2>Hi, I’m Daniel.</h2>
         <p>
           I’ve always loved puzzles, and coding is a lot like one: a clear goal,
@@ -79,7 +88,8 @@
         class="paper profile"
         style="--col: 5 / 9; --drop: var(--cell); --r: 0.9deg"
       >
-        <span class="tape">/ profile</span>
+        <svg class="outline-art" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><use href="#notebook-outline" /></svg>
+        <span class="section-label"><span>/ profile</span></span>
         <figure
           class="print profile-photo"
           style="--crop-zoom: 200%; --crop-x: -45%; --crop-y: -116%"
@@ -115,7 +125,8 @@
         class="paper"
         style="--col: 9 / 13; --drop: calc(var(--cell) * 4.5); --r: -0.7deg"
       >
-        <span class="tape">/ now</span>
+        <svg class="outline-art" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><use href="#notebook-outline" /></svg>
+        <span class="section-label"><span>/ now</span></span>
         <p>
           I’m making puzzle games.&nbsp;🧩 Making a puzzle is different from
           solving one: you’re building the moment where it clicks for someone
@@ -127,7 +138,8 @@
         class="paper work"
         style="--col: 1 / 8; --row: span 2; --drop: var(--cell); --r: 0.4deg"
       >
-        <span class="tape">/ work</span>
+        <svg class="outline-art" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><use href="#notebook-outline" /></svg>
+        <span class="section-label"><span>/ work</span></span>
         <a class="work-resume" href="content/Daniel_Kweon_Resume_2026.pdf">
           <svg viewBox="0 0 24 24">
             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
@@ -348,7 +360,8 @@
         class="paper blog"
         style="--col: 8 / 13; --drop: calc(var(--cell) * 3); --r: -0.6deg"
       >
-        <span class="tape">/ blog</span>
+        <svg class="outline-art" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><use href="#notebook-outline" /></svg>
+        <span class="section-label"><span>/ blog</span></span>
         <ol class="blog-list">
           <li class="post">
             <div class="post-head">
@@ -384,7 +397,8 @@
           class="paper projects"
           style="--drop: var(--cell); --r: 0.5deg"
         >
-          <span class="tape">/ projects</span>
+          <svg class="outline-art" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><use href="#notebook-outline" /></svg>
+          <span class="section-label"><span>/ projects</span></span>
           <ol class="project-list">
             <li class="project">
               <figure class="print project-print" style="--print-r: -1.5deg">
@@ -467,7 +481,8 @@
           class="paper chat"
           style="--drop: calc(var(--cell) * 5); --r: 0.6deg"
         >
-          <span class="tape">/ chat</span>
+          <svg class="outline-art" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><use href="#notebook-outline" /></svg>
+          <span class="section-label"><span>/ chat</span></span>
           <div class="chat-screen">
             <p class="chat-login">Last login: <time datetime="2026-11-21T09:41:07">Sat Nov 21 09:41:07</time></p>
             <div class="chat-log"></div>
@@ -486,7 +501,7 @@
         class="paper photos"
         style="--col: 1 / 7; --drop: var(--cell); --r: -0.4deg"
       >
-        <span class="tape">/ photos</span>
+        <span class="section-label"><span>/ photos</span></span>
         <div class="photo-grid">
           <figure class="print" style="--print-r: -2deg; --crop-pos: 50% 90%">
             <span class="tape photo-tape"></span>
