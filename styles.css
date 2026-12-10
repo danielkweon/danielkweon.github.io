@@ -7,13 +7,9 @@
   --grid-bg: #f3f0e6;
   --grid-line: rgb(39 35 26 / .055);
   --ink: #111;
-  --paper: #f8f7f1;
-  --paper-edge: #aaa;
   --tape: rgb(232 224 196);
-  --tape-ink: #4a4740;
   --muted: #5e5c54;
   --print-edge: #fff;
-  --shadow: 2px 4px 0 rgb(0 0 0 / 0.13);
 
   --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --serif: Georgia, serif;
@@ -220,7 +216,7 @@ a { color: inherit; }
   margin: 0 auto;
 }
 
-/* Paper block. Each one sets its place from the HTML:
+/* Transparent ink-framed block. Each one sets its place from the HTML:
    --col (grid columns), --row (grid rows, e.g. "span 2" to sit beside two blocks),
    --drop (push down), --r (tilt, scaled on phones by --tilt). */
 .paper {
@@ -229,19 +225,10 @@ a { color: inherit; }
   grid-row: var(--row, auto);
   margin-top: var(--drop, 0);
   padding: var(--cell);
-  background: var(--paper);
-  border: 1px solid var(--paper-edge);
-  box-shadow: var(--shadow);
-  transform: rotate(calc(var(--r, 0deg) * var(--tilt, 1)));
-}
-
-/* Homepage sections keep the card's measurements, with two pen strokes instead of paper.
-   Article pages retain their filled cards. Photos keep only their individual prints. */
-.board .paper {
   background: transparent;
-  border-color: transparent;
-  box-shadow: none;
+  border: 1px solid transparent;
   isolation: isolate;
+  transform: rotate(calc(var(--r, 0deg) * var(--tilt, 1)));
 }
 
 .outline-defs { position: absolute; }
@@ -326,12 +313,6 @@ a { color: inherit; }
 .tape {
   position: relative;
   z-index: 1;
-  padding: 3px 13px 2px;
-  font: 500 10px / 13px var(--mono);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--tape-ink);
-  transform: rotate(-1deg);
   --tear: polygon(
     3px 0, calc(100% - 1px) 0,
     100% 14%, calc(100% - 4px) 28%, calc(100% - 1px) 44%, calc(100% - 5px) 58%,
@@ -358,13 +339,6 @@ a { color: inherit; }
 .tape::after {
   inset: 0;
   background: var(--tape);
-}
-
-/* A block's label is tape stuck across its top-left corner. */
-.paper > .tape {
-  position: absolute;
-  top: -9px;
-  left: 11px;
 }
 
 /* Print: a photo with a white border, tilted like it was set down on the page.
@@ -901,47 +875,34 @@ a { color: inherit; }
 .footer-home { justify-self: start; }
 
 .article {
-  max-width: 760px;
+  max-width: 900px;
   margin-inline: auto;
   padding: calc(var(--cell) * 2);
 }
 
-/* Blank tape across the sheet's four corners, as if it were taped to the page.
-   The .tape.corner-tape pairs outrank the label placement (.paper > .tape), phones too. */
-.article > .tape.corner-tape {
-  width: 92px;
-  height: 18px;
-  padding: 0;
-}
-
-.article > .tape.corner-tape-top-left { top: 8px; left: -24px; transform: rotate(-38deg); }
-.article > .tape.corner-tape-top-right { top: 8px; left: auto; right: -24px; transform: rotate(38deg); }
-.article > .tape.corner-tape-bottom-left { top: auto; bottom: 8px; left: -24px; transform: rotate(38deg); }
-.article > .tape.corner-tape-bottom-right { top: auto; bottom: 8px; left: auto; right: -24px; transform: rotate(-38deg); }
-
 .article-title {
   margin: 0;
-  font: 400 32px / 1.2 var(--serif);
+  font: 400 30px / 1.2 var(--serif);
 }
 
 .article-date {
   display: block;
-  margin-top: 8px;
-  font: 10px / 1.5 var(--mono);
+  margin-top: 12px;
+  font: 13px / 1.5 var(--mono);
   color: var(--muted);
 }
 
 /* The body starts under a divider like the ones between its sections. The .article prefix
    keeps the cards' tighter paragraph spacing (.paper p + p) out. */
 .article-body {
-  margin-top: var(--cell);
+  margin: calc(var(--cell) * 1.25) auto 0;
   padding-top: var(--cell);
   border-top: 1px solid rgb(0 0 0 / 0.12);
   font-size: 14px;
-  line-height: 1.7;
+  line-height: 1.75;
 }
 
-.article .article-body p + p { margin-top: 1em; }
+.article .article-body p + p { margin-top: 1.2em; }
 
 .article-body hr {
   margin: calc(var(--cell) * 1.5) 0;
@@ -953,7 +914,6 @@ a { color: inherit; }
 @media (max-width: 900px) {
   :root {
     --cell: 24px;
-    --shadow: 1px 2px 0 rgb(0 0 0 / 0.06);
   }
 
   body { padding: var(--cell) 16px 50px; font-size: 15px; }
@@ -1011,8 +971,6 @@ a { color: inherit; }
   }
   .paper p + p { margin-top: 10px; }
   .paper h2 { margin: 6px 0 10px; font-size: 16px; }
-  .tape { padding: 3px 12px 2px; font-size: 11px; line-height: 14px; }
-  .paper > .tape { top: -9px; left: 14px; }
   .print { border-width: 6px; }
   .profile { --photo-w: 128px; }
   .profile-photo { margin: 12px auto 20px; }
@@ -1040,20 +998,13 @@ a { color: inherit; }
   .job-tech { gap: 4px 20px; margin-top: 12px; }
   .more-toggle { margin: -8px 0 -14px -12px; padding: 14px 12px; }
 
-  /* Post page on phones: a smaller name and title, the footer's back link centred with the
-     rest of the footer, and less padding around the text. The corner tapes are a little shorter, so they stay
-     inside the page's side margin. */
+  /* Post page on phones: the linked name leads home, so omit the duplicate back
+     links and leave less padding around the text. */
   .site-name { font-size: 22px; }
-  .post-back { font-size: 11px; }
-  .footer-home { justify-self: center; }
+  .post-back,
+  .footer-home { display: none; }
   .article { padding: var(--cell) 20px; }
-  .article > .tape.corner-tape { width: 80px; }
-  .article > .tape.corner-tape-top-left,
-  .article > .tape.corner-tape-bottom-left { left: -18px; }
-  .article > .tape.corner-tape-top-right,
-  .article > .tape.corner-tape-bottom-right { right: -18px; }
-  .article-title { margin-top: 8px; font-size: 26px; }
-  .article-date { font-size: 11px; }
+  .article-title { margin-top: 8px; }
 
   /* Photos card on phones: smaller tape, to suit the smaller prints, with a shallower
      tear so its torn ends don't look chewed at this size. It sits half above the print
