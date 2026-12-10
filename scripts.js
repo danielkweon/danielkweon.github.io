@@ -15,12 +15,14 @@ document.querySelector(".footer-top")?.addEventListener("click", (event) => {
 document.querySelectorAll(".job").forEach((job) => {
   const toggle = job.querySelector(".more-toggle");
   job.classList.add("is-collapsed", "is-clickable");
+  toggle.setAttribute("aria-expanded", "false");
   toggle.hidden = false;
   toggle.textContent = "+ more";
   toggle.addEventListener("click", (event) => {
     // Don't let the job's own click handler toggle it straight back.
     event.stopPropagation();
     const open = !job.classList.toggle("is-collapsed");
+    toggle.setAttribute("aria-expanded", String(open));
     toggle.textContent = open ? "− less" : "+ more";
   });
   job.addEventListener("click", () => {

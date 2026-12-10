@@ -538,7 +538,7 @@ a { color: inherit; }
 
 /* The toggle: a small grey line under the job, lined up with its text: "+ more", then
    "− less" once open. The script writes the label. Padding gives it a tap area of at least
-   24px (44px on phones) without changing how it looks; the margins take the padding back. */
+   24px (44px on phones); phone spacing keeps that area clear of adjacent content. */
 .more-toggle {
   display: block;
   margin: 4px 0 -6px -8px;
@@ -783,8 +783,8 @@ a { color: inherit; }
 }
 
 /* Chat reaches one board column left of its stack, ending where the stack does. The
-   shared row tracks keep it below Work. Without JS it keeps to the stack's columns. */
-.board:has(.is-clickable) .paper.chat {
+   shared row tracks keep it below Work, with or without JS. */
+.paper.chat {
   --step: calc((100% + var(--board-gap)) / var(--span));
   left: calc(var(--step) * -1);
   width: calc(100% + var(--step));
@@ -956,8 +956,7 @@ a { color: inherit; }
      card goes last, after the photos. */
   .board { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
   .board-stack { display: contents; }
-  .paper.chat { order: 1; }
-  .board:has(.is-clickable) .paper.chat { left: 0; width: auto; }
+  .paper.chat { order: 1; left: 0; width: auto; }
 
   /* Phones have bigger cells, so the screen is fewer of them tall to stay in proportion. */
   .chat-screen { height: calc(var(--cell) * 12); }
@@ -1004,7 +1003,7 @@ a { color: inherit; }
   .job-stamp { width: 34px; height: 30px; margin: 2px 0 0 2px; }
   .job-points { padding-left: 16px; }
   .job-tech { gap: 4px 20px; margin-top: 12px; }
-  .more-toggle { margin: -8px 0 -14px -12px; padding: 14px 12px; }
+  .more-toggle { margin: 6px 0 0 -12px; padding: 14px 12px; }
 
   /* Post page on phones: the linked name leads home, so omit the duplicate back
      links and leave less padding around the text. */
@@ -1030,7 +1029,7 @@ a { color: inherit; }
   }
 
   /* Blog and projects cards on phones: same sizes as the work card's. .paper.projects
-     outranks the cards' 13px above. The project and logo prints keep a thin border, which
+     outranks the cards' 13px above. The project prints keep a thin border, which
      the prints' 6px above would otherwise replace. */
   .post .post-title,
   .project .project-title { font-size: 13px; }
@@ -1039,7 +1038,6 @@ a { color: inherit; }
   .project .project-tech { font-size: 11px; }
   .paper.projects { font-size: 12px; }
   .project { grid-template-columns: 40px 1fr; }
-  .project-print,
-  .job-logo { border-width: 2px; }
+  .project-print { border-width: 2px; }
   .post-blurb { font-size: 12px; }
 }
