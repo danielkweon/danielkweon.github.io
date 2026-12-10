@@ -296,14 +296,13 @@ a { color: inherit; }
 .section-label > span { padding: 2px 9px; }
 .photos > .section-label > span { padding-inline: 0; }
 
-/* A stack of blocks that share one place on the board, one under another, so a block can
-   sit right below the one above it whatever the rows beside them do. The stack takes its
-   place from the HTML like a block does, plus --span, the number of columns it covers, for
-   blocks inside that measure in columns. Inside a stack, a block's --drop adds to the gap
-   below the block above it, rather than pushing it down from the top of a row. */
+/* Projects and Chat share the board's row tracks, keeping Chat level with Photos even
+   when Work grows. --span lets Chat measure its horizontal extension in board columns. */
 .board-stack {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: subgrid;
+  align-items: start;
   gap: var(--cell);
   grid-column: var(--col, span 4);
   grid-row: var(--row, auto);
@@ -414,42 +413,18 @@ a { color: inherit; }
 .photo-grid .print:nth-child(4n) { --tape-w: 43px; --tape-r: 5deg; }
 
 /* Profile card: a captioned print and a short list of facts.
-   The card is a size container, so the caption can size itself to the space beside the print. */
+   Keep the existing responsive print width and image crop. */
 .profile {
   --photo-w: clamp(90px, 100cqw - 106px, 134px);
   container-type: inline-size;
   text-align: center;
 }
 
-/* Centred, and narrower on slim cards so the caption still fits beside it. */
+/* The caption sits on the print's white edge, like the photo dates. */
 .profile-photo {
-  width: var(--photo-w);
+  width: min(100%, calc(var(--photo-w) * 1.25));
   margin: 10px auto 16px;
-}
-
-/* A note jotted beside the print's upper right, with a pen arrow curving back to it.
-   It fills the gap between the print and the card's edge, reaching a little into the padding. */
-.profile-caption {
-  position: absolute;
-  top: 3px;
-  left: 100%;
-  width: min(8.5em, (100cqw - var(--photo-w)) / 2 + 6px);
-  margin-left: 10px;
-  font: italic 11px / 1.3 var(--serif);
-  text-align: left;
-  transform: rotate(4deg);
-}
-
-.profile-caption svg {
-  display: block;
-  width: 24px;
-  height: 19px;
-  margin-top: 3px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  background: var(--print-edge);
 }
 
 /* Facts sit centred under the print, each key beside its value. */
@@ -791,6 +766,7 @@ a { color: inherit; }
    style as the dates on the other cards. */
 .photos .print { background: var(--print-edge); }
 
+.profile-caption,
 .print-date {
   padding-top: 4px;
   font: 10px / 1.2 var(--mono);
@@ -825,17 +801,12 @@ a { color: inherit; }
   cursor: text;
 }
 
-/* The card starts one board column to the left of the stack it's in, nearer the photos,
-   and ends where the stack does. (One column plus its gap is the stack's width plus one
-   gap, divided by the number of columns it covers.) That column is also /work's last, so
-   the script pushes the card down by --clear whenever /work grows past its top. The shift
-   needs the script, so it only applies once the script has run (the jobs' .is-clickable
-   is its sign); without JS the card keeps to its stack's columns. */
+/* Chat reaches one board column left of its stack, ending where the stack does. The
+   shared row tracks keep it below Work. Without JS it keeps to the stack's columns. */
 .board:has(.is-clickable) .paper.chat {
   --step: calc((100% + var(--board-gap)) / var(--span));
   left: calc(var(--step) * -1);
   width: calc(100% + var(--step));
-  margin-top: calc(var(--drop, 0px) + var(--clear, 0px));
 }
 
 /* Like a real terminal: when you last logged in, then what's been typed and answered,
@@ -1019,7 +990,7 @@ a { color: inherit; }
   .board { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
   .board-stack { display: contents; }
   .paper.chat { order: 1; }
-  .board:has(.is-clickable) .paper.chat { left: 0; width: auto; margin-top: 0; }
+  .board:has(.is-clickable) .paper.chat { left: 0; width: auto; }
 
   /* Phones have bigger cells, so the screen is fewer of them tall to stay in proportion. */
   .chat-screen { height: calc(var(--cell) * 12); }
@@ -1045,13 +1016,6 @@ a { color: inherit; }
   .print { border-width: 6px; }
   .profile { --photo-w: 128px; }
   .profile-photo { margin: 12px auto 20px; }
-  .profile-caption {
-    top: 4px;
-    width: min(8.5em, (100cqw - var(--photo-w)) / 2 + 8px);
-    margin-left: 12px;
-    font-size: 14px;
-  }
-  .profile-caption svg { width: 30px; height: 24px; margin-top: 4px; }
 
   /* Work card on phones: company and dates share the first line and the team gets its own
      full-width line under them; the role is left out. Collapsed jobs show their first point,
