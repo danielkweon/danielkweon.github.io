@@ -4,8 +4,8 @@
   --cell: 19px;
   --page-width: 1200px;
 
-  --grid-bg: #d7d4ca;
-  --grid-line: rgb(0 0 0 / 0.05);
+  --grid-bg: #f3f0e6;
+  --grid-line: rgb(39 35 26 / .055);
   --ink: #111;
   --paper: #f8f7f1;
   --paper-edge: #aaa;
@@ -35,9 +35,10 @@ body {
   font: 12px/1.5 var(--sans);
   background-color: var(--grid-bg);
   background-image:
+    url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='160'%20height='160'%3E%3Cfilter%20id='n'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='.8'%20numOctaves='3'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20type='saturate'%20values='0'/%3E%3C/filter%3E%3Cpath%20fill='%23000'%20opacity='.045'%20filter='url(%23n)'%20d='M0%200h160v160H0z'/%3E%3C/svg%3E"),
     linear-gradient(var(--grid-line) 1px, transparent 1px),
     linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: var(--cell) var(--cell);
+  background-size: 160px 160px, var(--cell) var(--cell), var(--cell) var(--cell);
 }
 
 /* With a mouse, a pen over the bare grid paper, the one place a drag draws (see Doodles
