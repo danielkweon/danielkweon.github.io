@@ -448,9 +448,8 @@ a { color: inherit; }
   list-style: none;
 }
 
-/* A job is two columns, like a project: the company's logo as a small square print (styled
-   with the project prints, below), and everything else beside it. The logo repeats the name
-   next to it, so it's hidden from screen readers. */
+/* A job is two columns: the company's ink stamp and everything else beside it.
+   The stamp repeats the name next to it, so it's hidden from screen readers. */
 .job {
   display: grid;
   grid-template-columns: 56px 1fr;
@@ -691,17 +690,13 @@ a { color: inherit; }
   stroke-linejoin: round;
 }
 
-/* Project images and company logos are the same small square print, lined up with the top
-   of the title beside them, with a thinner border than the photos' to suit their size
-   (thinner still on phones, below). */
-.project-print,
-.job-logo {
+/* Project images keep their square prints, with a thinner border than the photos. */
+.project-print {
   margin-top: 2px;
   border-width: 3px;
 }
 
-.project-print .print-crop img,
-.job-logo .print-crop img {
+.project-print .print-crop img {
   height: 100%;
   object-fit: cover;
 }
@@ -713,15 +708,27 @@ a { color: inherit; }
   outline-offset: -1px;
 }
 
-/* A logo instead sits in the middle of the print at about two-thirds its width (this
-   overrides the fill above), on the print's white, so a bold logo that runs to its edges
-   doesn't look heavier than the project images. */
-.job-logo .print-crop { background: var(--print-edge); }
+/* Selected single-ink glyphs sit directly on the grid. The SVG filters roughen their
+   edges and vary ink coverage without changing project images or photo prints. */
+.ink-defs { position: absolute; }
 
-.job-logo .print-crop img {
-  box-sizing: border-box;
-  padding: 17%;
-  object-fit: contain;
+.job-stamp {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  place-items: center;
+  width: 44px;
+  height: 38px;
+  margin: 3px 0 0 6px;
+  transform: rotate(var(--stamp-r, -3deg)) scale(var(--stamp-s, 1));
+}
+
+.job-stamp img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  filter: var(--stamp-f);
+  opacity: 0.86;
+  mix-blend-mode: multiply;
 }
 
 /* Photos card: prints three to a row, each tilted its own way from the HTML (--print-r)
@@ -994,6 +1001,7 @@ a { color: inherit; }
   .job-dates { margin-left: 0; font-size: 11px; }
   .job.is-collapsed .job-points li:nth-child(n + 2) { display: none; }
   .job { grid-template-columns: 40px 1fr; column-gap: 12px; }
+  .job-stamp { width: 34px; height: 30px; margin: 2px 0 0 2px; }
   .job-points { padding-left: 16px; }
   .job-tech { gap: 4px 20px; margin-top: 12px; }
   .more-toggle { margin: -8px 0 -14px -12px; padding: 14px 12px; }

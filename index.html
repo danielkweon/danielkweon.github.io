@@ -25,6 +25,39 @@
         </g>
       </defs>
     </svg>
+    <svg class="ink-defs" width="0" height="0" aria-hidden="true">
+      <!-- Stamp edges wobble; fine grain skips ink and slow noise varies pressure. -->
+      <filter id="ink-1" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="4" result="wobble" />
+        <feDisplacementMap in="SourceGraphic" in2="wobble" scale="1.6" xChannelSelector="R" yChannelSelector="G" result="rough" />
+        <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="14" result="grain" />
+        <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  10 0 0 0 -2.9" result="pins" />
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="1" seed="24" result="slow" />
+        <feColorMatrix in="slow" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.4 0 0 0 0.2" result="press" />
+        <feComposite in="pins" in2="press" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" result="mask" />
+        <feComposite in="rough" in2="mask" operator="in" />
+      </filter>
+      <filter id="ink-2" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="11" result="wobble" />
+        <feDisplacementMap in="SourceGraphic" in2="wobble" scale="1.6" xChannelSelector="R" yChannelSelector="G" result="rough" />
+        <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="21" result="grain" />
+        <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  10 0 0 0 -2.9" result="pins" />
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="1" seed="31" result="slow" />
+        <feColorMatrix in="slow" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.4 0 0 0 0.2" result="press" />
+        <feComposite in="pins" in2="press" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" result="mask" />
+        <feComposite in="rough" in2="mask" operator="in" />
+      </filter>
+      <filter id="ink-3" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="23" result="wobble" />
+        <feDisplacementMap in="SourceGraphic" in2="wobble" scale="1.6" xChannelSelector="R" yChannelSelector="G" result="rough" />
+        <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="33" result="grain" />
+        <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  10 0 0 0 -2.9" result="pins" />
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="1" seed="43" result="slow" />
+        <feColorMatrix in="slow" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.4 0 0 0 0.2" result="press" />
+        <feComposite in="pins" in2="press" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" result="mask" />
+        <feComposite in="rough" in2="mask" operator="in" />
+      </filter>
+    </svg>
     <header class="site-header">
       <p class="updated"><i></i> <span>Last updated: <span class="long">December</span><span class="short">Dec</span> 2026</span></p>
       <div>
@@ -146,11 +179,9 @@
         </a>
         <ol class="work-list">
           <li class="job">
-            <figure class="print job-logo" style="--print-r: -1deg">
-              <span class="print-crop">
-                <img src="assets/work/adaptive-security.png" alt="" width="180" height="180" loading="lazy" />
-              </span>
-            </figure>
+            <span class="job-stamp" style="--stamp-r: -4deg; --stamp-s: 0.92; --stamp-f: url(#ink-1)" aria-hidden="true">
+              <img src="assets/work/adaptive-security.png" alt="" loading="lazy" />
+            </span>
             <div class="job-body">
               <div class="job-head">
                 <h2 class="job-company">Adaptive Security</h2>
@@ -202,11 +233,9 @@
             </div>
           </li>
           <li class="job">
-            <figure class="print job-logo" style="--print-r: 1deg">
-              <span class="print-crop">
-                <img src="assets/work/macro.png" alt="" width="240" height="240" loading="lazy" />
-              </span>
-            </figure>
+            <span class="job-stamp" style="--stamp-r: 3deg; --stamp-s: 1; --stamp-f: url(#ink-2)" aria-hidden="true">
+              <img src="assets/work/macro.png" alt="" loading="lazy" />
+            </span>
             <div class="job-body">
               <div class="job-head">
                 <h2 class="job-company">Macro</h2>
@@ -263,11 +292,9 @@
             </div>
           </li>
           <li class="job">
-            <figure class="print job-logo" style="--print-r: -1.5deg">
-              <span class="print-crop">
-                <img src="assets/work/amazon.png" alt="" width="240" height="240" loading="lazy" />
-              </span>
-            </figure>
+            <span class="job-stamp" style="--stamp-r: -2deg; --stamp-s: 1; --stamp-f: url(#ink-3)" aria-hidden="true">
+              <img src="assets/work/amazon.png" alt="" loading="lazy" />
+            </span>
             <div class="job-body">
               <div class="job-head">
                 <h2 class="job-company">Amazon</h2>
@@ -309,11 +336,9 @@
             </div>
           </li>
           <li class="job">
-            <figure class="print job-logo" style="--print-r: 1.5deg">
-              <span class="print-crop">
-                <img src="assets/work/bloomberg.png" alt="" width="240" height="240" loading="lazy" />
-              </span>
-            </figure>
+            <span class="job-stamp" style="--stamp-r: 5deg; --stamp-s: 1; --stamp-f: url(#ink-1)" aria-hidden="true">
+              <img src="assets/work/bloomberg.png" alt="" loading="lazy" />
+            </span>
             <div class="job-body">
               <div class="job-head">
                 <h2 class="job-company">Bloomberg L.P.</h2>
