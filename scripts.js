@@ -108,8 +108,8 @@ if (terminal) {
 
 // Doodles: with a mouse, dragging on the blank grid paper draws in ink, under the cards,
 // like writing on the desk around them. Strokes are saved in the visitor's own browser,
-// so they're still there next time, and a small "Erase doodles" just under the header,
-// on the right, clears them.
+// so they're still there next time. "Erase doodles", above the header's divider on the
+// right, clears them.
 // Strokes are stored relative to the board's top-left corner, so they stay put when the
 // page scrolls or the board is centred differently.
 const desk = document.querySelector(".board");
