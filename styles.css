@@ -65,13 +65,13 @@ a { color: inherit; }
   gap: 0 var(--cell);
   max-width: var(--page-width);
   margin: 0 auto var(--cell);
-  padding-bottom: calc(var(--cell) - 2px);
+  padding-bottom: calc(var(--cell) / 2 - 2px);
   border-bottom: 2px solid var(--ink);
   line-height: var(--cell);
 }
 
 .site-header h1 {
-  margin: 0;
+  margin: -6px 0 0;
   font: 400 clamp(30px, 4vw, 56px) / calc(var(--cell) * 2) var(--serif);
 }
 
@@ -165,7 +165,7 @@ a { color: inherit; }
    drawn like the header's icons. */
 .doodle-erase {
   position: absolute;
-  bottom: calc(var(--cell) - 2px);
+  bottom: calc(var(--cell) / 2 - 2px);
   right: 0;
   z-index: 1;
   padding: 0;
@@ -924,7 +924,7 @@ a { color: inherit; }
   }
 
   body { padding: var(--cell) 16px 50px; font-size: 15px; }
-  .site-header h1 { font-size: clamp(38px, 5vw, 70px); }
+  .site-header h1 { margin-top: 6px; font-size: clamp(38px, 5vw, 70px); }
 
   /* Doodles are for the wide board: with the cards stacked there's no paper around them
      to draw on, so a narrow window hides the ink, its erase button and the pen
@@ -935,7 +935,7 @@ a { color: inherit; }
 
   .site-header {
     grid-template-columns: 1fr;
-    padding-bottom: calc(var(--cell) / 2 - 2px);
+    padding-bottom: calc(var(--cell) / 4 - 2px);
   }
   .site-header h1 + p { font-size: 13px; }
   .updated { gap: 8px; font-size: 10px; }
