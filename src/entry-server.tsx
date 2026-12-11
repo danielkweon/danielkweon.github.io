@@ -1,9 +1,9 @@
 import { generateHydrationScript, renderToString } from "@solidjs/web";
-import Notebook from "./Notebook";
+import type { Component } from "solid-js";
 
-export function render() {
+export function render(Page: Component) {
   return {
-    html: renderToString(() => <Notebook />),
+    html: renderToString(() => <Page />),
     script: generateHydrationScript(),
   };
 }

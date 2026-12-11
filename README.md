@@ -9,9 +9,10 @@ npm ci
 npm run dev
 ```
 
-Vite renders the homepage from `src/Notebook.tsx`; both essays remain static HTML.
-Section components live in `src/components/`. The HTML shell retains the metadata
-and stylesheet entry. Development and production use the same Solid renderer.
+Vite renders the homepage from `src/Notebook.tsx` and essays from `src/blog/`.
+Shared components and the article layout live in `src/components/`. Each HTML
+shell retains its metadata and stylesheet entry. Development and production use
+the same Solid renderer, with page entries listed in `scripts/pages.mjs`.
 
 The client hydrates the existing HTML, then loads the classic `scripts.js` once.
 This temporary boundary preserves existing interactions until they move into
@@ -25,23 +26,22 @@ npm run build
 npm run preview
 ```
 
-The build runs TypeScript checking and writes all three pages to `dist/`. The
-homepage contains complete HTML generated with Solid, even without JavaScript;
+The build runs TypeScript checking and writes all three pages to `dist/`. Each
+page contains complete HTML generated with Solid, even without JavaScript;
 no rendering server is needed to serve the output. Vite
 processes HTML and CSS references, placing generated assets under `dist/_app/`.
 The build also copies `assets/`, `scripts.js`, and `CNAME` unchanged, preserving
 their existing public paths. Run `npm run typecheck` to check types independently.
+Run `npm test` to check development article rendering and URL aliases.
 
-Vite reports that the classic script cannot be bundled without `type="module"`.
-This is expected for the essays: the build copies that script instead of converting
-it. The homepage loads it after hydration.
-
-When adding an essay, add its HTML path to the entry list in `vite.config.ts`.
+When adding an essay, create its component, client entry, and HTML shell, then
+register the HTML path and component in `scripts/pages.mjs`. Each page's client
+entry hydrates only that page; there is no client-side router or all-posts bundle.
 Do not commit `node_modules/` or `dist/`.
 
 ## Publishing
 
 GitHub Pages currently publishes the repository root on `main`, not `dist/`.
-The homepage source is now a build template, not a publishable page. Do not merge
+The HTML sources are build templates, not publishable pages. Do not merge
 this migration until the separate distribution work is ready to publish `dist/`.
 This PR does not change Pages settings or deployment workflows.

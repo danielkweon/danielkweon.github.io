@@ -1,6 +1,8 @@
-import { defineConfig, type ViteDevServer } from "vite";
+import { relative } from "node:path";
+import { defineConfig, normalizePath, type ViteDevServer } from "vite";
 import solid from "@solidjs/vite-plugin";
-import { renderHomepage } from "./scripts/render-homepage.mjs";
+import { pages } from "./scripts/pages.mjs";
+import { renderPage } from "./scripts/render-page.mjs";
 
 let devServer: ViteDevServer;
 
@@ -15,8 +17,10 @@ export default defineConfig({
         devServer = server;
       },
       transformIndexHtml(html, context) {
-        if (context.path === "/" || context.path === "/index.html") {
-          return renderHomepage(devServer, html);
+        const path = normalizePath(relative(devServer.config.root, context.filename));
+        const component = pages.get(path);
+        if (component) {
+          return renderPage(devServer, html, component);
         }
       },
     },
@@ -25,11 +29,7 @@ export default defineConfig({
   build: {
     assetsDir: "_app",
     rolldownOptions: {
-      input: [
-        "index.html",
-        "blog/ai-changes-the-workflow-not-the-standard/index.html",
-        "blog/what-big-tech-and-startups-each-taught-me/index.html",
-      ],
+      input: [...pages.keys()],
     },
   },
 });

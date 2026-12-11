@@ -1,7 +1,8 @@
 import { cp, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { build, createServer } from "vite";
-import { renderHomepage } from "./render-homepage.mjs";
+import { pages } from "./pages.mjs";
+import { renderPage } from "./render-page.mjs";
 
 // Resolve paths from this file so the build does not depend on the caller's cwd.
 const root = new URL("../", import.meta.url);
@@ -13,8 +14,10 @@ const server = await createServer({
   server: { middlewareMode: true, hmr: false },
 });
 try {
-  const page = new URL("dist/index.html", root);
-  await writeFile(page, await renderHomepage(server, await readFile(page, "utf8")));
+  for (const [path, component] of pages) {
+    const page = new URL(`dist/${path}`, root);
+    await writeFile(page, await renderPage(server, await readFile(page, "utf8"), component));
+  }
 } finally {
   await server.close();
 }
