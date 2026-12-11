@@ -1,10 +1,23 @@
-import { cp } from "node:fs/promises";
+import { cp, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
-import { build } from "vite";
+import { build, createServer } from "vite";
+import { renderHomepage } from "./render-homepage.mjs";
 
 // Resolve paths from this file so the build does not depend on the caller's cwd.
 const root = new URL("../", import.meta.url);
 await build({ root: fileURLToPath(root) });
+
+// This loader renders at build time only; the output needs no application server.
+const server = await createServer({
+  root: fileURLToPath(root),
+  server: { middlewareMode: true, hmr: false },
+});
+try {
+  const page = new URL("dist/index.html", root);
+  await writeFile(page, await renderHomepage(server, await readFile(page, "utf8")));
+} finally {
+  await server.close();
+}
 
 // Keep the existing public URLs and classic enhancement script unchanged.
 for (const path of ["assets", "scripts.js", "CNAME"]) {
