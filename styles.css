@@ -20,9 +20,7 @@
 
 p { margin: 0; }
 
-/* Grid paper. The body's background fills the whole window, even when empty.
-   Below 360px (the narrowest common phones) the page stops shrinking and scrolls sideways,
-   so the cards never squeeze into one-word lines. */
+/* Grid paper. Articles keep a 360px floor; the homepage also fits 320px windows. */
 body {
   min-width: 360px;
   margin: 0;
@@ -36,6 +34,8 @@ body {
     linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 160px 160px, var(--cell) var(--cell), var(--cell) var(--cell);
 }
+
+body:has(.profile) { min-width: 320px; }
 
 /* With a mouse, a pencil over the bare grid paper, the one place a drag draws (see Doodles
    in scripts.js). The header, footer and cards keep their usual cursors; the nib (bottom
@@ -390,19 +390,36 @@ a { color: inherit; }
 .photo-grid .print:nth-child(4n + 3) { --tape-w: 50px; --tape-r: -2deg; }
 .photo-grid .print:nth-child(4n) { --tape-w: 43px; --tape-r: 5deg; }
 
-/* Profile card: a print beside vertically centred facts, with the existing image crop. */
+/* Match both boxes to the wider content, then centre the pair in the card. */
 .profile {
   --photo-w: 150px;
+  container-type: inline-size;
+  text-align: center;
+}
+
+.profile-pair {
   display: grid;
-  grid-template-columns: minmax(0, var(--photo-w)) minmax(0, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   align-items: center;
   gap: 16px;
-  text-align: center;
+  width: max-content;
+  max-width: 100%;
+  margin: auto;
+}
+
+.profile-photo-box {
+  display: grid;
+  justify-items: center;
+}
+
+/* Stack by the card's available width, including narrow desktop columns. */
+@container (max-width: 330px) {
+  .profile-pair { grid-template-columns: 1fr; }
 }
 
 /* The caption sits on the print's white edge, like the photo dates. */
 .profile-photo {
-  width: min(100%, var(--photo-w));
+  width: var(--photo-w);
   margin: 0;
   background: var(--print-edge);
 }
@@ -908,13 +925,6 @@ a { color: inherit; }
   border-top: 1px solid rgb(0 0 0 / 0.12);
 }
 
-/* Narrow desktop columns stack the print and facts instead of squeezing them. */
-@media (min-width: 901px) and (max-width: 1100px) {
-  .profile { --photo-w: 140px; grid-template-columns: 1fr; justify-items: center; }
-  .profile-facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 3px 12px; }
-  .profile-facts dt { margin-top: 0; }
-}
-
 /* Phones keep the full-size measurements; desktop above uses smaller ones. */
 @media (max-width: 900px) {
   :root {
@@ -976,11 +986,8 @@ a { color: inherit; }
   .paper p + p { margin-top: 10px; }
   .paper h2 { margin: 6px 0 10px; font-size: 16px; }
   .print { border-width: 6px; }
-  /* Split the width left after the gap, keeping enough room for the two-line caption.
-     Centre each item in its column while leaving the facts' text left-aligned. */
-  .profile { --photo-w: 132px; grid-template-columns: minmax(116px, 2fr) minmax(0, 3fr); gap: 14px; }
-  .profile-photo,
-  .profile-facts { justify-self: center; }
+  .profile { --photo-w: 132px; }
+  .profile-pair { gap: 14px; }
 
   /* Work card on phones: company and dates share the first line and the team gets its own
      full-width line under them; the role is left out. Collapsed jobs show their first point,
@@ -1038,4 +1045,15 @@ a { color: inherit; }
   .paper.projects { font-size: 12px; }
   .project { grid-template-columns: 40px 1fr; }
   .post-blurb { font-size: 12px; }
+}
+
+/* Below 360px, company names and dates need separate rows to fit the Work card. */
+@media (width < 360px) {
+  .job-head {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "co"
+      "dates"
+      "team";
+  }
 }
