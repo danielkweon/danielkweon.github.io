@@ -37,8 +37,8 @@ body {
   background-size: 160px 160px, var(--cell) var(--cell), var(--cell) var(--cell);
 }
 
-/* With a mouse, a pencil over the bare grid paper, the one place a drag draws (see Doodles
-   in scripts.js). The header, footer and cards keep their usual cursors; the nib (bottom
+/* With a mouse, a pencil over the bare grid paper, the one place a drag draws (see
+   Doodles.tsx). The header, footer and cards keep their usual cursors; the nib (bottom
    left) is where it points. Narrow windows don't draw, so they drop the pencil (phones,
    below). */
 @media (hover: hover) and (pointer: fine) {
@@ -160,7 +160,7 @@ a { color: inherit; }
 .footer-top:hover { text-decoration: underline; }
 .footer-credit { grid-column: 3; justify-self: end; }
 
-/* Erase doodles (added by scripts.js, with a mouse only): a small button above the
+/* Erase doodles (with a mouse only): a small button above the
    header's rule on the right, clear of the board, with an eraser
    drawn like the header's icons. */
 .doodle-erase {
@@ -926,7 +926,7 @@ a { color: inherit; }
 
   /* Doodles are for the wide board: with the cards stacked there's no paper around them
      to draw on, so a narrow window hides the ink, its erase button and the pencil
-     (scripts.js stops drawing while the ink is hidden). Widen it again and they're back. */
+     (Doodles stops drawing while the ink is hidden). Widen it again and they're back. */
   .doodles,
   .doodle-erase { display: none; }
   body:has(.board) { cursor: auto; }

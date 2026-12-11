@@ -3,7 +3,7 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { createServer } from "vite";
 
-test("development serves complete articles for canonical URLs and resolved aliases", async () => {
+test("development serves usable no-JS pages and resolves article aliases", async () => {
   const server = await createServer({
     root: fileURLToPath(new URL("../", import.meta.url)),
     logLevel: "silent",
@@ -14,6 +14,12 @@ test("development serves complete articles for canonical URLs and resolved alias
     const address = server.httpServer?.address();
     assert.ok(address && typeof address !== "string");
     const origin = `http://127.0.0.1:${address.port}`;
+    const homepage = await fetch(origin).then((response) => response.text());
+    assert.equal(homepage.match(/class="job"/g)?.length, 4);
+    assert.equal(homepage.match(/class="more-toggle"[^>]*hidden/g)?.length, 4);
+    assert.match(homepage, /class="chat-input"[^>]*hidden/);
+    assert.match(homepage, /class="footer-top" href="#"/);
+    assert.doesNotMatch(homepage, /is-collapsed|page-html|scripts\.js|<canvas\b/);
     for (const [slug, sentence] of [
       ["ai-changes-the-workflow-not-the-standard", "My issue is not that AI writes code."],
       ["what-big-tech-and-startups-each-taught-me", "People usually compare big tech and startups on prestige,"],

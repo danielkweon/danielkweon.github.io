@@ -1,4 +1,4 @@
-import { hydratePage } from "./hydrate-page";
+import { hydrate } from "@solidjs/web";
 import Notebook from "./Notebook";
 
-hydratePage(Notebook);
+hydrate(() => <Notebook />, document.body);

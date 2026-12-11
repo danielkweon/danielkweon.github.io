@@ -22,8 +22,8 @@ try {
   await server.close();
 }
 
-// Keep the existing public URLs and classic enhancement script unchanged.
-for (const path of ["assets", "scripts.js", "CNAME"]) {
+// Keep existing public asset URLs unchanged.
+for (const path of ["assets", "CNAME"]) {
   await cp(new URL(path, root), new URL(`dist/${path}`, root), {
     recursive: true,
   });

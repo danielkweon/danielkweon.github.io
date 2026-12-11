@@ -1,3 +1,5 @@
+import WorkJob from "./WorkJob";
+
 export default function WorkSection() {
   return (
     <section class="paper work" style="--col: 1 / 8; --row: span 2; --drop: var(--cell); --r: 0.4deg">
@@ -11,9 +13,7 @@ export default function WorkSection() {
         Resume
       </a>
       <ol class="work-list">
-        <li class="job">
-          <img class="job-logo" style="--logo-r: -1.5deg" src="assets/work/adaptive-security.png" alt="" loading="lazy" />
-          <div class="job-body">
+        <WorkJob logo="assets/work/adaptive-security.png" rotation="-1.5deg">
             <div class="job-head">
               <h2 class="job-company">Adaptive Security</h2>
               <span class="job-team">AI Security &amp; Governance Startup (Series B)</span>
@@ -50,12 +50,8 @@ export default function WorkSection() {
               <div><dt>Languages</dt><dd>Rust · Java · TypeScript</dd></div>
               <div><dt>Infra</dt><dd>ECS&nbsp;Fargate · Kafka · ClickHouse · RDS · S3 · Bedrock</dd></div>
             </dl>
-            <button class="more-toggle" type="button" hidden />
-          </div>
-        </li>
-        <li class="job">
-          <img class="job-logo" style="--logo-r: 1deg" src="assets/work/macro.png" alt="" loading="lazy" />
-          <div class="job-body">
+        </WorkJob>
+        <WorkJob logo="assets/work/macro.png" rotation="1deg">
             <div class="job-head">
               <h2 class="job-company">Macro</h2>
               <span class="job-team">AI Productivity Suite Startup (Series A)</span>
@@ -94,12 +90,8 @@ export default function WorkSection() {
               <div><dt>Frameworks</dt><dd>SolidJS · TanStack</dd></div>
               <div><dt>Infra</dt><dd>ECS&nbsp;Fargate · RDS</dd></div>
             </dl>
-            <button class="more-toggle" type="button" hidden />
-          </div>
-        </li>
-        <li class="job">
-          <img class="job-logo" style="--logo-r: -1deg" src="assets/work/amazon.png" alt="" loading="lazy" />
-          <div class="job-body">
+        </WorkJob>
+        <WorkJob logo="assets/work/amazon.png" rotation="-1deg">
             <div class="job-head">
               <h2 class="job-company">Amazon</h2>
               <span class="job-team">Amazon Business Inventory Replenishment Services</span>
@@ -123,12 +115,8 @@ export default function WorkSection() {
               <div><dt>Frameworks</dt><dd>React</dd></div>
               <div><dt>Infra</dt><dd>ECS&nbsp;Fargate · Lambda · SQS · DynamoDB · RDS · S3</dd></div>
             </dl>
-            <button class="more-toggle" type="button" hidden />
-          </div>
-        </li>
-        <li class="job">
-          <img class="job-logo" style="--logo-r: 1.5deg" src="assets/work/bloomberg.png" alt="" loading="lazy" />
-          <div class="job-body">
+        </WorkJob>
+        <WorkJob logo="assets/work/bloomberg.png" rotation="1.5deg">
             <div class="job-head">
               <h2 class="job-company">Bloomberg L.P.</h2>
               <span class="job-team">Fixed Income Trading Infrastructure</span>
@@ -151,9 +139,7 @@ export default function WorkSection() {
               <div><dt>Languages</dt><dd>C++ · Python · TypeScript</dd></div>
               <div><dt>Infra</dt><dd>BAS · Kafka · Comdb2 · Redis</dd></div>
             </dl>
-            <button class="more-toggle" type="button" hidden />
-          </div>
-        </li>
+        </WorkJob>
       </ol>
     </section>
   );

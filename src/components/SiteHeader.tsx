@@ -1,6 +1,7 @@
 import ContactLinks from "./ContactLinks";
+import type { JSX } from "@solidjs/web";
 
-export default function SiteHeader() {
+export default function SiteHeader(props: { children?: JSX.Element }) {
   return (
     <header class="site-header">
       <p class="updated"><i /> <span>Last updated: <span class="long">December</span><span class="short">Dec</span> 2026</span></p>
@@ -9,6 +10,7 @@ export default function SiteHeader() {
         <p>A record of the things I’ve built, learned along the way, and am still figuring out.</p>
       </div>
       <ContactLinks resumeHref="assets/Daniel_Kweon_Resume_2026.pdf" />
+      {props.children}
     </header>
   );
 }

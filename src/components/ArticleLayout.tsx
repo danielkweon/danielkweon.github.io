@@ -1,5 +1,6 @@
 import type { JSX } from "@solidjs/web";
 import ContactLinks from "./ContactLinks";
+import BackToTop from "./BackToTop";
 
 export default function ArticleLayout(props: {
   title: JSX.Element;
@@ -27,7 +28,7 @@ export default function ArticleLayout(props: {
       </main>
       <footer class="site-footer">
         <a class="footer-home" href="../../">← Back to notebook</a>
-        <a class="footer-top" href="#">Back to top ↑</a>
+        <BackToTop />
         <p class="footer-credit">Built by Daniel Kweon &copy; 2026</p>
       </footer>
     </>

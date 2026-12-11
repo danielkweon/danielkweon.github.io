@@ -9,7 +9,7 @@ let devServer: ViteDevServer;
 export default defineConfig({
   appType: "mpa",
   plugins: [
-    solid({ ssr: true, refresh: false }),
+    solid({ ssr: true }),
     {
       name: "notebook-html",
       apply: "serve",

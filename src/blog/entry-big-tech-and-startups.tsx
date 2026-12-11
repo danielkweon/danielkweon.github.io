@@ -1,4 +1,4 @@
-import { hydratePage } from "../hydrate-page";
+import { hydrate } from "@solidjs/web";
 import BigTechAndStartups from "./BigTechAndStartups";
 
-hydratePage(BigTechAndStartups);
+hydrate(() => <BigTechAndStartups />, document.body);

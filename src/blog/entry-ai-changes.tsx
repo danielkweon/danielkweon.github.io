@@ -1,4 +1,4 @@
-import { hydratePage } from "../hydrate-page";
+import { hydrate } from "@solidjs/web";
 import AiChanges from "./AiChanges";
 
-hydratePage(AiChanges);
+hydrate(() => <AiChanges />, document.body);
