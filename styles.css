@@ -20,7 +20,7 @@
 
 p { margin: 0; }
 
-/* Grid paper. Articles keep a 360px floor; the homepage also fits 320px windows. */
+/* Grid paper. Articles keep a 360px floor; the homepage fits the available width. */
 body {
   min-width: 360px;
   margin: 0;
@@ -35,7 +35,7 @@ body {
   background-size: 160px 160px, var(--cell) var(--cell), var(--cell) var(--cell);
 }
 
-body:has(.profile) { min-width: 320px; }
+body:has(.profile) { min-width: 0; }
 
 /* With a mouse, a pencil over the bare grid paper, the one place a drag draws (see Doodles
    in scripts.js). The header, footer and cards keep their usual cursors; the nib (bottom
