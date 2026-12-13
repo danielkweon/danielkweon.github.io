@@ -20,9 +20,8 @@
 
 p { margin: 0; }
 
-/* Grid paper. Articles keep a 360px floor; the homepage fits the available width. */
+/* Grid paper. Every page fits the available width. */
 body {
-  min-width: 360px;
   margin: 0;
   padding: var(--cell) max(19px, 3.2vw) 48px;
   color: var(--ink);
@@ -34,8 +33,6 @@ body {
     linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 160px 160px, var(--cell) var(--cell), var(--cell) var(--cell);
 }
-
-body:has(.profile) { min-width: 0; }
 
 /* With a mouse, a pencil over the bare grid paper, the one place a drag draws (see Doodles
    in scripts.js). The header, footer and cards keep their usual cursors; the nib (bottom
@@ -87,7 +84,7 @@ a { color: inherit; }
   display: flex;
   gap: 6px;
   align-items: center;
-  font: 10px / var(--cell) var(--mono);
+  font: 11px / var(--cell) var(--mono);
   white-space: nowrap;
 }
 
@@ -120,7 +117,7 @@ a { color: inherit; }
   max-width: 100%;
   gap: 13px;
   margin: 16px 0 0;
-  font: 10px / var(--cell) var(--mono);
+  font: 11px / var(--cell) var(--mono);
   white-space: nowrap;
 }
 
@@ -152,7 +149,7 @@ a { color: inherit; }
   margin: calc(var(--cell) * 3) auto 0;
   padding-top: calc(var(--cell) - 2px);
   border-top: 2px solid var(--ink);
-  font: 10px / var(--cell) var(--mono);
+  font: 11px / var(--cell) var(--mono);
   color: var(--muted);
 }
 
@@ -171,7 +168,7 @@ a { color: inherit; }
   padding: 0;
   border: 0;
   background: none;
-  font: 10px / var(--cell) var(--mono);
+  font: 11px / var(--cell) var(--mono);
   color: var(--muted);
   cursor: pointer;
 }
@@ -232,6 +229,27 @@ a { color: inherit; }
 }
 
 .board .paper:not(.work) { padding-top: calc(var(--cell) * 1.5); }
+
+/* About and Profile borrow width from Now. Derive the shifts from those additions
+   so the top row keeps its total width and gaps without changing the lower tracks. */
+@media (width > 900px) {
+  .board { --about-extra: 10%; --profile-extra: 5%; }
+  .paper.about { width: calc(100% + var(--about-extra)); }
+  .paper.profile {
+    width: calc(100% + var(--profile-extra));
+    left: var(--about-extra);
+  }
+  .paper.now-note {
+    width: calc(100% - var(--about-extra) - var(--profile-extra));
+    left: calc(var(--about-extra) + var(--profile-extra));
+  }
+  .board:has(.now-note.beside-stacked-profile) > .paper.about {
+    margin-top: calc(var(--drop, 0px) + var(--cell) * 2);
+  }
+  .paper.now-note.beside-stacked-profile {
+    margin-top: calc(var(--drop, 0px) + var(--cell) * 4);
+  }
+}
 
 .outline-defs { position: absolute; }
 
@@ -374,14 +392,14 @@ a { color: inherit; }
 }
 
 /* The strip of blank tape holding a print on, its lower part on the print's white edge
-   and the rest above it (top is measured from inside the 5px border). Its length and
+   and the rest above it (top is measured from inside the border). Its length and
    angle vary from print to print (--tape-w, --tape-r), so the strips look torn by hand. */
 .tape.photo-tape {
   position: absolute;
-  top: -14px;
+  top: -9px;
   left: 50%;
-  width: var(--tape-w, 46px);
-  height: 14px;
+  width: calc(var(--tape-w, 46px) * 0.7);
+  height: 8px;
   padding: 0;
   transform: translateX(-50%) rotate(var(--tape-r, -4deg));
 }
@@ -390,7 +408,7 @@ a { color: inherit; }
 .photo-grid .print:nth-child(4n + 3) { --tape-w: 50px; --tape-r: -2deg; }
 .photo-grid .print:nth-child(4n) { --tape-w: 43px; --tape-r: 5deg; }
 
-/* Match both boxes to the wider content, then centre the pair in the card. */
+/* Centre the photo and facts together, letting the facts wrap beside the fixed photo. */
 .profile {
   --photo-w: 150px;
   container-type: inline-size;
@@ -398,8 +416,9 @@ a { color: inherit; }
 }
 
 .profile-pair {
+  --profile-stacked: 0;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: var(--photo-w) minmax(0, 1fr);
   align-items: center;
   gap: 16px;
   width: max-content;
@@ -413,8 +432,11 @@ a { color: inherit; }
 }
 
 /* Stack by the card's available width, including narrow desktop columns. */
-@container (max-width: 330px) {
-  .profile-pair { grid-template-columns: 1fr; }
+@container (max-width: 300px) {
+  .profile-pair {
+    --profile-stacked: 1;
+    grid-template-columns: 1fr;
+  }
 }
 
 /* The caption sits on the print's white edge, like the photo dates. */
@@ -427,11 +449,11 @@ a { color: inherit; }
 /* Each small key sits above its value, with a gap between fact groups. */
 .profile-facts {
   margin: 0;
-  font: 10px / 1.5 var(--mono);
+  font: 11px / 1.5 var(--mono);
   text-align: left;
 }
 
-.profile-facts dt { margin-top: 8px; font-size: 9px; color: var(--muted); }
+.profile-facts dt { margin-top: 8px; font-size: 11px; color: var(--muted); }
 .profile-facts dt:first-child { margin-top: 0; }
 .profile-facts dd { margin: 0; overflow-wrap: anywhere; }
 
@@ -456,7 +478,7 @@ a { color: inherit; }
   top: calc((var(--cell) + var(--work-gap) - var(--resume-h)) / 2);
   right: var(--cell);
   height: var(--resume-h);
-  font: 10px / var(--resume-h) var(--mono);
+  font: 11px / var(--resume-h) var(--mono);
   text-decoration: none;
 }
 
@@ -525,7 +547,7 @@ a { color: inherit; }
 .job-dates {
   grid-area: dates;
   margin-left: 8px;
-  font: 10px / 1.5 var(--mono);
+  font: 11px / 1.5 var(--mono);
   white-space: nowrap;
 }
 
@@ -664,7 +686,7 @@ a { color: inherit; }
 
 .post-date,
 .project-date {
-  font: 10px / 1.5 var(--mono);
+  font: 11px / 1.5 var(--mono);
   color: var(--muted);
   white-space: nowrap;
 }
@@ -701,7 +723,7 @@ a { color: inherit; }
 
 .project .project-tech {
   margin: 4px 0 0;
-  font: 10px / 1.5 var(--mono);
+  font: 11px / 1.5 var(--mono);
   color: var(--muted);
 }
 
@@ -739,26 +761,34 @@ a { color: inherit; }
 /* Photos card: prints three to a row, each tilted its own way from the HTML (--print-r)
    and held on by a strip of blank tape. Every print is cropped square, since the photos
    are a mix of tall and wide, and each one's crop is placed from the HTML (--crop-pos). */
+.board .paper.photos {
+  width: 100%;
+  max-width: 555px;
+  max-height: 555px;
+  padding: 20px 12px 7px;
+}
+
 .photo-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: var(--cell) 14px;
+  max-width: 472px;
+  margin-inline: auto;
+  gap: 12px;
   padding-top: 12px;
 }
 
-.photos .print { --crop-ratio: 1; }
+.photos .print { --crop-ratio: 1; border-width: 3px; background: var(--print-edge); }
 
-/* The date each photo was taken, written on the print's white edge below it, in the same
-   style as the dates on the other cards. */
-.photos .print { background: var(--print-edge); }
-
+/* The date each photo was taken, written on the print's white edge below it. */
 .profile-caption,
 .print-date {
   padding-top: 4px;
-  font: 10px / 1.2 var(--mono);
+  font: 11px / 12px var(--mono);
   color: var(--muted);
   text-align: center;
 }
+
+.photos .print-date { padding-top: 2px; }
 
 .profile-caption { padding: 6px 0 4px; line-height: 15px; }
 .profile-caption .caption-line { display: block; white-space: nowrap; }
@@ -883,7 +913,7 @@ a { color: inherit; }
   display: block;
   max-width: var(--page-width);
   margin: 0 auto var(--cell);
-  font: 10px / var(--cell) var(--mono);
+  font: 11px / var(--cell) var(--mono);
   color: var(--muted);
 }
 
@@ -946,7 +976,7 @@ a { color: inherit; }
     padding-bottom: calc(var(--cell) / 4 - 2px);
   }
   .site-header h1 + p { font-size: 13px; }
-  .updated { gap: 8px; font-size: 10px; }
+  .updated { gap: 8px; font-size: 11px; }
   .updated i { width: 8px; height: 8px; }
   .updated .long { display: none; }
   .updated .short { display: inline; }
@@ -962,7 +992,7 @@ a { color: inherit; }
 
   /* On phones the blocks stack in one column. A stack's blocks join it, and the chat
      card goes last, after the photos. */
-  .board { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .board { display: flex; flex-direction: column; align-items: stretch; gap: 0; max-width: 600px; }
   .board-stack { display: contents; }
   .paper.chat { order: 1; left: 0; width: auto; }
 
@@ -983,6 +1013,7 @@ a { color: inherit; }
     margin: 0 0 var(--cell);
     font-size: 13px;
   }
+  .paper.photos { margin-inline: auto; }
   .paper p + p { margin-top: 10px; }
   .paper h2 { margin: 6px 0 10px; font-size: 16px; }
   .print { border-width: 6px; }
@@ -1007,7 +1038,7 @@ a { color: inherit; }
   .job-team { font-size: 11px; }
   .job-dates { margin-left: 0; font-size: 11px; }
   .job.is-collapsed .job-points li:nth-child(n + 2) { display: none; }
-  .job { grid-template-columns: 40px 1fr; column-gap: 12px; }
+  .job { grid-template-columns: 50px 1fr; column-gap: 24px; }
   .job-points { padding-left: 16px; }
   .job-tech { gap: 4px 20px; margin-top: 12px; }
   .more-toggle { margin: 6px 0 0 -12px; padding: 14px 12px; }
@@ -1020,13 +1051,8 @@ a { color: inherit; }
   .article { padding: var(--cell) 20px; }
   .article-title { margin-top: 8px; }
 
-  /* Photos card on phones: smaller tape, to suit the smaller prints, with a shallower
-     tear so its torn ends don't look chewed at this size. It sits half above the print
-     and half on its white edge (top is measured from inside the 6px border). */
+  /* Phones use a shallower tear on the small photo tape. */
   .tape.photo-tape {
-    top: -11px;
-    width: calc(var(--tape-w, 46px) * 0.7);
-    height: 10px;
     --tear: polygon(
       2px 0, calc(100% - 1px) 0,
       100% 25%, calc(100% - 2px) 50%, calc(100% - 1px) 75%, calc(100% - 2px) 100%,
@@ -1043,7 +1069,7 @@ a { color: inherit; }
   .project-date,
   .project .project-tech { font-size: 11px; }
   .paper.projects { font-size: 12px; }
-  .project { grid-template-columns: 40px 1fr; }
+  .project { grid-template-columns: 54px 1fr; column-gap: 24px;}
   .post-blurb { font-size: 12px; }
 }
 

@@ -33,6 +33,19 @@ document.querySelectorAll(".job").forEach((job) => {
   });
 });
 
+// Let the Profile's container query control Now's desktop drop, so its wrap
+// breakpoint stays in CSS and changing Now's spacing cannot trigger a resize loop.
+const profilePair = document.querySelector(".profile-pair");
+const nowNote = document.querySelector(".now-note");
+if (profilePair && nowNote) {
+  const syncProfileLayout = () => {
+    const stacked = getComputedStyle(profilePair).getPropertyValue("--profile-stacked").trim() === "1";
+    nowNote.classList.toggle("beside-stacked-profile", stacked);
+  };
+  syncProfileLayout();
+  addEventListener("resize", syncProfileLayout);
+}
+
 // Chat: a terminal screen held for the chat that will run the puzzle.
 // - The "Last login" line shows the visitor's own date and time, the way a real terminal
 //   would. Without JS it keeps the date written in the HTML.
