@@ -1,12 +1,4 @@
-// Site scripts, loaded by every page. Everything here is an enhancement: without JS
-// every job shows open and "Back to top" still jumps to the top.
-
-// Back to top: glide up without adding "#" to the URL. Without JS, the link still jumps.
-document.querySelector(".footer-top")?.addEventListener("click", (event) => {
-  event.preventDefault();
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
-});
+// Homepage enhancements. Without JS, every job shows open.
 
 // Work: start each job collapsed and show its toggle. Collapsed jobs show their first
 // two points (one on phones); the stylesheet sets this. The toggle reads "+ more", then
@@ -14,14 +6,13 @@ document.querySelector(".footer-top")?.addEventListener("click", (event) => {
 // text; the button stays the control for keyboards.
 document.querySelectorAll(".job").forEach((job) => {
   const toggle = job.querySelector(".more-toggle");
-  job.classList.add("is-collapsed", "is-clickable");
   toggle.setAttribute("aria-expanded", "false");
   toggle.hidden = false;
   toggle.textContent = "+ more";
   toggle.addEventListener("click", (event) => {
     // Don't let the job's own click handler toggle it straight back.
     event.stopPropagation();
-    const open = !job.classList.toggle("is-collapsed");
+    const open = toggle.getAttribute("aria-expanded") !== "true";
     toggle.setAttribute("aria-expanded", String(open));
     toggle.textContent = open ? "− less" : "+ more";
   });
@@ -168,9 +159,9 @@ if (desk && header && mouse.matches) {
     for (const points of strokes) if (points.length > 1) trace(points, o);
   };
 
-  // A drag starts only on blank paper: the page itself, the board, or a stack's gaps.
+  // A drag starts only on blank paper: the page itself or the board's gaps.
   const blank = (target) =>
-    target === document.documentElement || target === document.body || target === desk || target.classList?.contains("board-stack");
+    target === document.documentElement || target === document.body || target === desk;
 
   let current = null;
   const finish = () => {
