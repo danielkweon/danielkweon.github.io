@@ -14,9 +14,10 @@ Shared components and the article layout live in `src/components/`. Each HTML
 shell retains its metadata and stylesheet entry. Development and production use
 the same Solid renderer, with page entries listed in `scripts/pages.mjs`.
 
-The client hydrates the existing HTML, then loads the classic `scripts.js` once.
-This temporary boundary preserves existing interactions until they move into
-Solid ownership. Component edits use full reloads (`refresh: false`) so the old
+Solid owns work-card summaries and expansion, including keyboard controls and
+text-selection protection. Without JavaScript, the full resume details show.
+The homepage loads the classic `scripts.js` after hydration for terminal behavior
+and doodles. Component edits use full reloads (`refresh: false`) so the old
 listeners and observers cannot survive a component replacement.
 
 ## Production build

@@ -1,29 +1,3 @@
-// Homepage enhancements. Without JS, every job shows open.
-
-// Work: start each job with its summary and show its toggle. The stylesheet swaps
-// the summary for full resume details when open. The toggle reads "+ more", then
-// "− less" once open. Clicking a job toggles it too, except while selecting text;
-// the button stays the control for keyboards.
-document.querySelectorAll(".job").forEach((job) => {
-  const toggle = job.querySelector(".more-toggle");
-  toggle.setAttribute("aria-expanded", "false");
-  toggle.hidden = false;
-  toggle.textContent = "+ more";
-  toggle.addEventListener("click", (event) => {
-    // Don't let the job's own click handler toggle it straight back.
-    event.stopPropagation();
-    const open = toggle.getAttribute("aria-expanded") !== "true";
-    toggle.setAttribute("aria-expanded", String(open));
-    toggle.textContent = open ? "− less" : "+ more";
-  });
-  job.addEventListener("click", () => {
-    const selection = getSelection();
-    const selecting = !selection.isCollapsed && job.contains(selection.anchorNode);
-    if (selecting) return;
-    toggle.click();
-  });
-});
-
 // Chat: a terminal screen held for the chat that will run the puzzle.
 // - The "Last login" line shows the visitor's own date and time, the way a real terminal
 //   would. Without JS it keeps the date written in the HTML.
