@@ -1,9 +1,9 @@
 // Homepage enhancements. Without JS, every job shows open.
 
-// Work: start each job collapsed and show its toggle. Collapsed jobs show their first
-// two points (one on phones); the stylesheet sets this. The toggle reads "+ more", then
-// "− less" once open. Clicking anywhere on a job toggles it too, except while selecting
-// text; the button stays the control for keyboards.
+// Work: start each job with its summary and show its toggle. The stylesheet swaps
+// the summary for full resume details when open. The toggle reads "+ more", then
+// "− less" once open. Clicking a job toggles it too, except while selecting text;
+// the button stays the control for keyboards.
 document.querySelectorAll(".job").forEach((job) => {
   const toggle = job.querySelector(".more-toggle");
   toggle.setAttribute("aria-expanded", "false");

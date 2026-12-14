@@ -220,6 +220,41 @@ a { color: inherit; }
 
 .board .paper:not(.work) { padding-top: calc(var(--cell) * 1.5); }
 
+/* Settle once on arrival. Translate leaves the cards' existing tilts intact. */
+@keyframes paper-settle {
+  from { opacity: 0; translate: 0 6px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes doodle-appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body:has(.board) > .site-header {
+    animation: paper-settle 468ms ease-out 250ms backwards;
+  }
+
+  .board > .paper {
+    animation: paper-settle 756ms cubic-bezier(.2, .7, .3, 1) 340ms backwards;
+  }
+
+  /* Follow the visual reading order, including Photos before Chat on phones. */
+  .board > .profile { animation-delay: 400ms; }
+  .board > .now-note { animation-delay: 500ms; }
+  .board > .work { animation-delay: 600ms; }
+  .board > .blog { animation-delay: 700ms; }
+  .board > .projects { animation-delay: 800ms; }
+  .board > .photos { animation-delay: 875ms; }
+  .board > .chat { animation-delay: 925ms; }
+
+  /* Saved ink fades in alongside the arriving cards. */
+  .doodles {
+    animation: doodle-appear 700ms ease-out 700ms backwards;
+  }
+}
+
 /* About and Profile borrow width from Now. Derive the shifts from those additions
    so the top row keeps its total width and gaps without changing the lower tracks. */
 @media (width > 900px) {
@@ -418,9 +453,9 @@ a { color: inherit; }
 .profile-facts dt:first-child { margin-top: 0; }
 .profile-facts dd { margin: 0; overflow-wrap: anywhere; }
 
-/* Work card: the resume, condensed. Each job shows its company, team and dates, its role,
-   and its first two points; "+ more" opens the rest and the tech used. Clicking anywhere
-   on a job does the same. Without JS every point and the tech show, and there's no toggle.
+/* Work card: each job shows a summary; "+ more" replaces it with the resume points
+   and tech used. Clicking anywhere on a job does the same. Without JS every point
+   and the tech show, and there's no toggle or summary.
 
    One type system for the whole card, using sizes the rest of the page already has:
    - company: sans, medium weight (500), ink, a step above the body
@@ -526,6 +561,8 @@ a { color: inherit; }
 
 .job-points li + li { margin-top: 4px; }
 
+.job-summary { display: none; margin: 6px 0 0; }
+
 /* Tech used, one row per kind (Languages, Frameworks, Infra): grey label, ink values
    separated by dots. A job with nothing of a kind leaves that row out; the labels share a
    column so the values line up. Infra is always ordered compute, messaging, databases,
@@ -542,9 +579,9 @@ a { color: inherit; }
 .job-tech dt { color: var(--muted); }
 .job-tech dd { margin: 0; }
 
-/* Collapsed: the first two points (one on phones, set below; keep the two in sync with the
-   script's comment) and no tech. */
-.job:has(.more-toggle[aria-expanded="false"]) .job-points li:nth-child(n + 3),
+/* The toggle's state owns the choice between summary and full resume details. */
+.job:has(.more-toggle[aria-expanded="false"]) .job-summary { display: block; }
+.job:has(.more-toggle[aria-expanded="false"]) .job-points,
 .job:has(.more-toggle[aria-expanded="false"]) .job-tech {
   display: none;
 }
@@ -967,7 +1004,6 @@ a { color: inherit; }
   .job-role { display: none; }
   .job-team { font-size: 11px; }
   .job-dates { margin-left: 0; font-size: 11px; }
-  .job:has(.more-toggle[aria-expanded="false"]) .job-points li:nth-child(n + 2) { display: none; }
   .job { grid-template-columns: 50px 1fr; column-gap: 24px; }
   .job-points { padding-left: 16px; }
   .job-tech { gap: 4px 20px; margin-top: 12px; }
