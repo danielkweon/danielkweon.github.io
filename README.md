@@ -14,11 +14,11 @@ Shared components and the article layout live in `src/components/`. Each HTML
 shell retains its metadata and stylesheet entry. Development and production use
 the same Solid renderer, with page entries listed in `scripts/pages.mjs`.
 
-Solid owns work-card summaries and expansion, terminal input and history, and
-text-selection protection. Without JavaScript, the full resume details show.
-The homepage loads the classic `scripts.js` after hydration for doodles only.
-Component edits use full reloads (`refresh: false`) so the old
-listeners and observers cannot survive a component replacement.
+The client hydrates the existing HTML. Solid components own work-card toggles,
+terminal history, and doodles. Doodle listeners, the resize
+observer, and pending redraws are cleaned up when the component is replaced.
+Work cards show summaries until expanded. Without JavaScript, they show the full
+resume details instead.
 
 ## Production build
 
@@ -31,9 +31,9 @@ The build runs TypeScript checking and writes all three pages to `dist/`. Each
 page contains complete HTML generated with Solid, even without JavaScript;
 no rendering server is needed to serve the output. Vite
 processes HTML and CSS references, placing generated assets under `dist/_app/`.
-The build also copies `assets/`, `scripts.js`, and `CNAME` unchanged, preserving
+The build also copies `assets/` and `CNAME` unchanged, preserving
 their existing public paths. Run `npm run typecheck` to check types independently.
-Run `npm test` to check development article rendering and URL aliases.
+Run `npm test` to check no-JS homepage rendering, articles, and URL aliases.
 
 When adding an essay, create its component, client entry, and HTML shell, then
 register the HTML path and component in `scripts/pages.mjs`. Each page's client

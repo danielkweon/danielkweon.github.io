@@ -7,7 +7,7 @@ import { renderPage } from "./scripts/render-page.mjs";
 export default defineConfig({
   appType: "mpa",
   plugins: [
-    solid({ ssr: true, refresh: false }),
+    solid({ ssr: true }),
     {
       name: "notebook-html",
       apply: "serve",

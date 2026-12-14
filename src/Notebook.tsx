@@ -3,8 +3,10 @@ import WorkSection from "./components/WorkSection";
 import ProjectsSection from "./components/ProjectsSection";
 import TerminalSection from "./components/TerminalSection";
 import PhotoSection from "./components/PhotoSection";
+import Doodles from "./components/Doodles";
 
 export default function Notebook() {
+  let board!: HTMLElement;
   return (
     <>
       <svg class="outline-defs" width="0" height="0" aria-hidden="true">
@@ -15,8 +17,8 @@ export default function Notebook() {
           </g>
         </defs>
       </svg>
-      <SiteHeader />
-      <main class="board">
+      <SiteHeader><Doodles getBoard={() => board} /></SiteHeader>
+      <main class="board" ref={board}>
         <section class="paper about" style="--col: 1 / 5; --drop: var(--cell); --r: -1.2deg">
           <svg class="outline-art" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><use href="#notebook-outline" /></svg>
           <span class="section-label"><span>/ about</span></span>
