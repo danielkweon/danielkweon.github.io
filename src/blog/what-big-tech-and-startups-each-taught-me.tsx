@@ -1,6 +1,6 @@
 import ArticleLayout from "../components/ArticleLayout";
 
-export default function BigTechAndStartups() {
+export default function WhatBigTechAndStartupsEachTaughtMe() {
   return (
     <ArticleLayout
       title={<>What Big Tech and Startups Each Taught&nbsp;Me</>}

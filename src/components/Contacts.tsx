@@ -1,4 +1,4 @@
-export default function ContactLinks(props: { resumeHref: string }) {
+export default function Contacts(props: { resumeHref: string }) {
   return (
     <nav class="contact">
       <a href={props.resumeHref}>

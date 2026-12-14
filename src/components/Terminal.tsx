@@ -1,6 +1,6 @@
 import { createSignal, For, onSettled } from "solid-js";
 
-export default function TerminalSection() {
+export default function Terminal() {
   const prompt = "guest@notebook ~ %";
   const [interactive, setInteractive] = createSignal(false);
   const [login, setLogin] = createSignal({ datetime: "2026-11-21T09:41:07", text: "Sat Nov 21 09:41:07" });

@@ -1,4 +1,4 @@
-export default function PhotoSection() {
+export default function Photos() {
   return (
     <section class="paper photos" style="--col: 1 / 7; --row: 4; --drop: var(--cell); --r: -0.4deg">
       <span class="section-label"><span>/ photos</span></span>

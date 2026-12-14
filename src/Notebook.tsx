@@ -1,8 +1,8 @@
-import SiteHeader from "./components/SiteHeader";
-import WorkSection from "./components/WorkSection";
-import ProjectsSection from "./components/ProjectsSection";
-import TerminalSection from "./components/TerminalSection";
-import PhotoSection from "./components/PhotoSection";
+import Header from "./components/Header";
+import Work from "./components/Work";
+import Projects from "./components/Projects";
+import Terminal from "./components/Terminal";
+import Photos from "./components/Photos";
 import Doodles from "./components/Doodles";
 
 export default function Notebook() {
@@ -17,7 +17,7 @@ export default function Notebook() {
           </g>
         </defs>
       </svg>
-      <SiteHeader><Doodles getBoard={() => board} /></SiteHeader>
+      <Header><Doodles getBoard={() => board} /></Header>
       <main class="board" ref={board}>
         <section class="paper about" style="--col: 1 / 5; --drop: var(--cell); --r: -1.2deg">
           <svg class="outline-art" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><use href="#notebook-outline" /></svg>
@@ -56,7 +56,7 @@ export default function Notebook() {
             the moment it clicks for <span style="white-space: nowrap">them. 💡</span>
           </p>
         </section>
-        <WorkSection />
+        <Work />
         {/* Blog section temporarily hidden from the homepage.
         <section class="paper blog" style="--col: 8 / 13; --drop: var(--cell); --r: -0.6deg">
           <svg class="outline-art" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><use href="#notebook-outline" /></svg>
@@ -87,9 +87,9 @@ export default function Notebook() {
           </ol>
         </section>
         */}
-        <ProjectsSection />
-        <TerminalSection />
-        <PhotoSection />
+        <Projects />
+        <Terminal />
+        <Photos />
       </main>
       <footer class="site-footer">
         <p class="footer-credit">Built by Daniel Kweon &copy; 2026</p>

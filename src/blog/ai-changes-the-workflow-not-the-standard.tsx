@@ -1,6 +1,6 @@
 import ArticleLayout from "../components/ArticleLayout";
 
-export default function AiChanges() {
+export default function AiChangesTheWorkflowNotTheStandard() {
   return (
     <ArticleLayout
       title="AI Changes the Workflow, Not the Standard"

@@ -1,4 +1,4 @@
-export default function ProjectsSection() {
+export default function Projects() {
   return (
     <section class="paper projects" style="--col: 8 / 13; --row: 3; --drop: var(--cell); --r: 0.5deg">
       <svg class="outline-art" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><use href="#notebook-outline" /></svg>

@@ -1,5 +1,5 @@
 import type { JSX } from "@solidjs/web";
-import ContactLinks from "./ContactLinks";
+import Contacts from "./Contacts";
 
 export default function ArticleLayout(props: {
   title: JSX.Element;
@@ -11,7 +11,7 @@ export default function ArticleLayout(props: {
     <>
       <header class="site-header">
         <p class="site-name"><a href="../../">Daniel<span class="surname"> Kweon</span>’s notebook</a></p>
-        <ContactLinks resumeHref="../../assets/Daniel_Kweon_Resume_2026.pdf" />
+        <Contacts resumeHref="../../assets/Daniel_Kweon_Resume_2026.pdf" />
       </header>
       <main>
         <article class="paper article">
