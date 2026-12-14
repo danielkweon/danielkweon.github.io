@@ -26,11 +26,7 @@ export default defineConfig({
   build: {
     assetsDir: "_app",
     rolldownOptions: {
-      input: [
-        ...pages.keys(),
-        "blog/ai-changes-the-workflow-not-the-standard/index.html",
-        "blog/what-big-tech-and-startups-each-taught-me/index.html",
-      ],
+      input: [...pages.keys()],
     },
   },
 });
