@@ -15,6 +15,7 @@ test("development serves usable no-JS pages and resolves article aliases", async
     assert.ok(address && typeof address !== "string");
     const origin = `http://127.0.0.1:${address.port}`;
     const homepage = await fetch(origin).then((response) => response.text());
+    assert.doesNotMatch(homepage, /class="paper blog"|href="\/?blog\//);
     assert.equal(homepage.match(/class="job"/g)?.length, 4);
     assert.equal(homepage.match(/class="more-toggle"[^>]*hidden/g)?.length, 4);
     assert.match(homepage, /class="chat-input"[^>]*hidden/);
