@@ -329,7 +329,11 @@ a { color: inherit; }
   font: 500 16px / 1.1 var(--sans);
 }
 
-.paper.about > h2 { margin-top: 0; }
+.paper.about > h2 {
+  margin-top: 0;
+  font-size: 20px;
+  font-weight: 400;
+}
 
 /* Masking tape with torn ends. The tape and its thin outline are two layers cut to the same shape. */
 .tape {
@@ -451,7 +455,16 @@ a { color: inherit; }
 
 .profile-facts dt { margin-top: 8px; font-size: 11px; color: var(--muted); }
 .profile-facts dt:first-child { margin-top: 0; }
-.profile-facts dd { margin: 0; overflow-wrap: anywhere; }
+.profile-facts dd {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+@media (width > 900px) {
+  .profile-facts dt:not(:first-child) { margin-top: 16px; }
+}
 
 /* Work card: each job shows a summary; "+ more" replaces it with the resume points
    and tech used. Clicking anywhere on a job does the same. Without JS every point
